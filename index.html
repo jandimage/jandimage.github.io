@@ -785,6 +785,22 @@
         </div>
       </div>
 
+      <div class="section-card" id="submitCard">
+        <h3 class="section-heading"><span class="dot"></span>컨설팅 전 사전 설문 보내기</h3>
+        <p style="margin:0 0 14px; font-size:13.5px; color:var(--text-muted); line-height:1.6;">
+          컨설팅 전 미리 확인하실 수 있도록 성함과 연락처를 남겨주시면 제이앤이미지로 바로 전달됩니다.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <input type="text" class="text-input" id="clientName" placeholder="성함 *" />
+          <input type="text" class="text-input" id="clientContact" placeholder="연락처 또는 네이버 예약자명 *" />
+          <input type="text" class="text-input" id="clientDate" placeholder="예약 일시 (선택 · 예: 12/15 오후 2시)" />
+          <button class="btn-primary btn-gold" id="btnSubmitEmail" type="button" style="margin-top:4px;">
+            제이앤이미지로 설문 결과 보내기
+          </button>
+          <div id="submitStatus" style="display:none; padding:12px 14px; border-radius:12px; background:var(--gold-soft); color:var(--gold-deep); font-size:13.5px; font-weight:600; line-height:1.5; text-align:center;"></div>
+        </div>
+      </div>
+
       <div class="result-actions">
         <a class="btn-primary btn-gold" id="btnConsult" href="https://m.booking.naver.com/booking/13/bizes/755858">
           제이앤이미지 상담 문의
@@ -1484,6 +1500,62 @@
         document.body.removeChild(ta);
 
         showToast(copied ? '요약을 복사했어요. 아래에서도 확인할 수 있어요.' : '아래 요약을 길게 눌러 복사해 주세요.');
+      });
+
+      document.getElementById('btnSubmitEmail').addEventListener('click', async () => {
+        const nameEl = document.getElementById('clientName');
+        const contactEl = document.getElementById('clientContact');
+        const dateEl = document.getElementById('clientDate');
+        const btn = document.getElementById('btnSubmitEmail');
+        const statusEl = document.getElementById('submitStatus');
+
+        const name = nameEl.value.trim();
+        const contact = contactEl.value.trim();
+        const visitDate = dateEl.value.trim();
+
+        if (!name) {
+          showToast('성함을 입력해 주세요.');
+          nameEl.focus();
+          return;
+        }
+        if (!contact) {
+          showToast('연락처 또는 예약자명을 입력해 주세요.');
+          contactEl.focus();
+          return;
+        }
+
+        const summary = buildSummaryText();
+        btn.disabled = true;
+        btn.textContent = '전송 중...';
+
+        try {
+          const res = await fetch('https://formspree.io/f/mwlbprkv', {
+            method: 'POST',
+            headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: `[제이앤이미지 사전 설문] ${name} 님`,
+              성함: name,
+              연락처_예약자명: contact,
+              예약일시: visitDate || '미입력',
+              설문결과요약: summary
+            })
+          });
+          if (res.ok) {
+            statusEl.style.display = 'block';
+            statusEl.textContent = '전송이 완료되었습니다! 컨설팅 전에 대표님이 미리 확인해 둘게요.';
+            btn.textContent = '전송 완료';
+            showToast('제이앤이미지로 설문 결과를 보냈어요.');
+          } else {
+            throw new Error('HTTP ' + res.status);
+          }
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = '제이앤이미지로 설문 결과 보내기';
+          showToast('전송에 실패했어요. 아래 요약 복사로 전달해 주세요.');
+        }
       });
 
       document.getElementById('btnToggleBooking').addEventListener('click', () => {
