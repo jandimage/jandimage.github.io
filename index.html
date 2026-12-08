@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>나의 시그니처 이미지</title>
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --bg-soft: #F3ECE2;
+      --card: #FFFEFA;
+      --text: #1C1A18;
+      --text-muted: #706961;
+      --gold: #9E2A6B;
+      --gold-deep: #7B1E53;
+      --gold-soft: #F4E6EE;
+      --line: #E6DDD0;
+      --shadow: 0 14px 36px rgba(28, 26, 24, 0.05);
+      --radius: 14px;
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      --font-serif: 'Hahmlet', 'AppleMyungjo', Georgia, serif;
+      --font-brand: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 22px calc(24px + env(safe-area-inset-bottom));
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-brand);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark .divider {
+      color: var(--gold);
+      font-weight: 300;
+    }
+
+    .brand-mark .kr {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Start Screen */
+    .start-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 0 28px;
+    }
+
+    .editorial-kicker {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .start-title {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 7.5vw, 38px);
+      font-weight: 500;
+      line-height: 1.28;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .start-question {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--gold-deep);
+      margin: 0 0 22px;
+      font-weight: 400;
+    }
+
+    .start-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0 0 32px;
+      line-height: 1.75;
+    }
+
+    .editorial-frame {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .frame-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 14px;
+    }
+
+    .frame-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .frame-row:first-child {
+      padding-top: 0;
+    }
+
+    .frame-num {
+      font-family: var(--font-brand);
+      color: var(--gold-deep);
+      font-size: 13px;
+      min-width: 24px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 1px solid var(--text);
+      background: var(--text);
+      color: #FBF8F3;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 16px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-gold {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #AD3276 0%, #821F56 100%);
+      color: #FFFEFA;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 14px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:active {
+      background: var(--bg-soft);
+    }
+
+    /* Survey Screen */
+    .progress-wrap {
+      margin-bottom: 24px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-deep);
+      letter-spacing: 0.04em;
+    }
+
+    .step-count {
+      font-family: var(--font-brand);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 10%;
+      transition: width 0.25s ease;
+    }
+
+    .q-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.42;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .q-hint {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 22px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn.selected {
+      border-color: var(--gold);
+      background: #FAF1F6;
+      box-shadow: inset 0 0 0 1px var(--gold);
+    }
+
+    .option-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #CFC5B6;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.selected .option-check {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: #FFFDF9;
+    }
+
+    .custom-input-wrap {
+      margin-top: 4px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .custom-input-wrap.visible {
+      display: block;
+    }
+
+    .text-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--gold);
+    }
+
+    .subblock-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 18px 0 10px;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chip-btn.selected {
+      border-color: var(--gold);
+      background: #FAF1F6;
+      color: var(--gold-deep);
+      font-weight: 600;
+    }
+
+    .survey-nav {
+      margin-top: auto;
+      padding-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+    }
+
+    .limit-toast {
+      font-size: 12.5px;
+      color: var(--gold-deep);
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+
+    /* Result Screen */
+    .result-hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 28px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .result-hero::before {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .result-label {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .signature-sentence {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1.48;
+      margin: 0 0 10px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .result-scene-note {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 500;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-heading .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .keywords-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .keyword-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .keyword-word {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold-deep);
+      margin-bottom: 3px;
+    }
+
+    .keyword-source {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .balance-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .balance-box {
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: var(--bg);
+      border-left: 3px solid var(--gold);
+    }
+
+    .balance-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-deep);
+      margin-bottom: 4px;
+    }
+
+    .balance-text {
+      font-size: 14.5px;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .directing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .directing-row {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .directing-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .directing-cat {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold-deep);
+      margin-bottom: 4px;
+    }
+
+    .directing-body {
+      font-size: 14.5px;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.62;
+    }
+
+    .script-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+    }
+
+    .script-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .script-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .script-text {
+      font-size: 14.5px;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.68;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+      margin-bottom: 18px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .booking-config {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: 8px;
+    }
+
+    .booking-toggle {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .booking-panel {
+      display: none;
+      margin-top: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .booking-panel.open {
+      display: block;
+    }
+
+    .booking-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .booking-row .btn-secondary {
+      padding: 10px 14px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      font-size: 13.5px;
+    }
+
+    .toast-bar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #FAF6F0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">
+        <span>J&amp;Image</span>
+        <span class="divider">|</span>
+        <span class="kr">제이앤이미지</span>
+      </div>
+      <span class="step-count" id="topBadge">SIGNATURE</span>
+    </header>
+
+    <!-- 1. 시작 화면 -->
+    <section class="screen active" id="screenStart">
+      <div class="start-hero">
+        <div class="editorial-kicker">Personal Image Branding</div>
+        <h1 class="start-title">나의 시그니처 이미지</h1>
+        <p class="start-question">“어떤 사람으로 기억되고 싶으세요?”</p>
+        <p class="start-desc">
+          내가 중요하게 여기는 가치와 강점, 남기고 싶은 인상을 정리해
+          옷차림과 헤어·메이크업, 말과 태도, 자기소개까지 하나의 결로 맞춰 드립니다.
+        </p>
+
+        <div class="editorial-frame">
+          <div class="frame-row">
+            <span class="frame-num">01</span>
+            <span>가치관과 강점, 원하는 인상 정리 (10문항)</span>
+          </div>
+          <div class="frame-row">
+            <span class="frame-num">02</span>
+            <span>가장 중요한 장면에 맞춘 이미지 디렉팅</span>
+          </div>
+          <div class="frame-row">
+            <span class="frame-num">03</span>
+            <span>제이앤이미지 상담 전 사전 설문 요약</span>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="btnStart">내 이미지 찾기</button>
+      </div>
+    </section>
+
+    <!-- 2. 설문 화면 -->
+    <section class="screen" id="screenSurvey">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span class="section-tag" id="qSectionTag"></span>
+          <span class="step-count" id="qStepCount">01 / 10</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <h2 class="q-title" id="qTitle"></h2>
+      <p class="q-hint" id="qHint"></p>
+
+      <div id="qBody"></div>
+      <div class="limit-toast" id="limitToast"></div>
+
+      <div class="survey-nav">
+        <button class="btn-secondary" id="btnPrev">이전</button>
+        <button class="btn-primary" id="btnNext">다음</button>
+      </div>
+    </section>
+
+    <!-- 3. 결과 화면 -->
+    <section class="screen" id="screenResult">
+      <div class="result-hero">
+        <div class="result-label">My Signature Image</div>
+        <p class="signature-sentence" id="resSentence"></p>
+        <p class="result-scene-note" id="resSceneNote"></p>
+      </div>
+
+      <div class="section-card">
+        <h3 class="section-heading"><span class="dot"></span>이미지 키워드 3</h3>
+        <div class="keywords-grid" id="resKeywords"></div>
+      </div>
+
+      <div class="section-card">
+        <h3 class="section-heading"><span class="dot"></span>살릴 점과 조정할 점</h3>
+        <div class="balance-grid">
+          <div class="balance-box">
+            <div class="balance-tag">살릴 점 · Keep</div>
+            <p class="balance-text" id="resKeep"></p>
+          </div>
+          <div class="balance-box">
+            <div class="balance-tag">조정할 점 · Refine</div>
+            <p class="balance-text" id="resAdjust"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3 class="section-heading"><span class="dot"></span><span id="resDirectingTitle">이미지 디렉팅</span></h3>
+        <div class="directing-list" id="resDirecting"></div>
+      </div>
+
+      <div class="section-card">
+        <h3 class="section-heading"><span class="dot"></span>퍼스널브랜딩 문구</h3>
+        <div class="script-box">
+          <div class="script-label">프로필 한 줄 소개</div>
+          <p class="script-text" id="resOneLiner"></p>
+        </div>
+        <div class="script-box">
+          <div class="script-label" id="resSpeechLabel">20초 자기소개</div>
+          <p class="script-text" id="resSpeech"></p>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <a class="btn-primary btn-gold" id="btnConsult" href="https://m.booking.naver.com/booking/13/bizes/755858">
+          제이앤이미지 상담 문의
+        </a>
+        <div class="action-row">
+          <button class="btn-secondary" id="btnCopy">내 이미지 요약 복사</button>
+          <button class="btn-secondary" id="btnEdit">답변 수정</button>
+        </div>
+        <div class="booking-panel" id="copyPanel" style="margin-top:4px;">
+          <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:8px;">
+            아래 요약을 길게 눌러 복사하실 수 있어요.
+          </div>
+          <pre id="copyPreview" style="margin:0; white-space:pre-wrap; font-family:var(--font-sans); font-size:13px; line-height:1.6; color:var(--text); user-select:text; -webkit-user-select:text;"></pre>
+        </div>
+      </div>
+
+      <div class="booking-config">
+        <button class="booking-toggle" id="btnToggleBooking" type="button">상담 예약 링크 설정</button>
+        <div class="booking-panel" id="bookingPanel">
+          <div style="font-size:13px; color:var(--text-muted);">
+            제이앤이미지 예약 링크(네이버 예약, 카카오톡 채널 등)를 등록하면 결과 화면에 ‘제이앤이미지 상담 문의’ 버튼이 표시됩니다.
+          </div>
+          <div class="booking-row">
+            <input type="url" class="text-input" id="bookingUrlInput" placeholder="https://..." />
+            <button class="btn-secondary" id="btnSaveBooking" type="button">저장</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-bar" id="toastBar"></div>
+
+  <script>
+    (function () {
+      const QUESTIONS = [
+        {
+          id: 'q1_values',
+          section: '① 나를 설명하는 가치와 강점',
+          title: '일과 관계에서 가장 중요하게 여기는 가치는 무엇인가요?',
+          hint: '최대 3개까지 선택할 수 있어요.',
+          type: 'multi',
+          max: 3,
+          allowCustom: true,
+          customPlaceholder: '직접 입력 (예: 꾸준함, 배움)',
+          options: [
+            '신뢰와 진정성',
+            '전문성과 실행력',
+            '따뜻한 배려',
+            '창의성과 감각',
+            '유연한 소통',
+            '명확한 기준',
+            '직접 입력'
+          ]
+        },
+        {
+          id: 'q2_strengths',
+          section: '① 나를 설명하는 가치와 강점',
+          title: '주변에서 인정받거나 내가 가장 잘 발휘하는 강점은 무엇인가요?',
+          hint: '최대 3개까지 선택해 주세요.',
+          type: 'multi',
+          max: 3,
+          allowCustom: true,
+          customPlaceholder: '직접 입력 (예: 위기 대처, 섬세한 관찰)',
+          options: [
+            '차분한 경청과 공감',
+            '논리적인 정리와 설득',
+            '디테일을 챙기는 완성도',
+            '분위기를 이끄는 에너지',
+            '안정감 있는 리더십',
+            '빠른 판단과 추진력',
+            '직접 입력'
+          ]
+        },
+        {
+          id: 'q3_current',
+          section: '② 현재 이미지와 원하는 이미지',
+          title: '지금 주변에서 가장 자주 듣는 인상은 어떤 편인가요?',
+          hint: '현재 나의 첫인상이나 평판을 최대 3개 골라주세요.',
+          type: 'multi',
+          max: 3,
+          allowCustom: true,
+          customPlaceholder: '직접 입력 (예: 성실해 보인다)',
+          options: [
+            '차분하고 단정하다',
+            '친근하고 부드럽다',
+            '똑 부러지고 전문적이다',
+            '조용하고 신중하다',
+            '화려하고 개성 있다',
+            '편안하고 자연스럽다',
+            '어려 보이고 가볍다',
+            '직접 입력'
+          ]
+        },
+        {
+          id: 'q4_desired',
+          section: '② 현재 이미지와 원하는 이미지',
+          title: '앞으로 사람들에게 남기고 싶은 인상은 무엇인가요?',
+          hint: '최대 3개까지 선택할 수 있어요.',
+          type: 'multi',
+          max: 3,
+          allowCustom: true,
+          customPlaceholder: '직접 입력 (예: 여유 있고 품격 있는)',
+          options: [
+            '신뢰감이 느껴지는',
+            '세련되고 감각적인',
+            '온화하고 다가서기 쉬운',
+            '카리스마 있고 당당한',
+            '단정하고 깔끔한',
+            '지적이고 설득력 있는',
+            '직접 입력'
+          ]
+        },
+        {
+          id: 'q5_keep',
+          section: '② 현재 이미지와 원하는 이미지',
+          title: '현재 이미지에서 꼭 지키고 살리고 싶은 점은 무엇인가요?',
+          hint: '가장 마음에 드는 나만의 결을 골라주세요.',
+          type: 'single',
+          allowCustom: true,
+          customPlaceholder: '직접 입력 (예: 솔직한 웃음)',
+          options: [
+            '자연스럽고 편안한 분위기',
+            '성실하고 믿음직한 느낌',
+            '밝고 긍정적인 에너지',
+            '차분하고 안정적인 톤',
+            '센스 있고 감각적인 무드',
+            '직접 입력'
+          ]
+        },
+        {
+          id: 'q6_scene',
+          section: '③ 이미지가 필요한 장면',
+          title: '지금 시그니처 이미지가 가장 필요한 장면은 어디인가요?',
+          hint: '가장 중요한 장면 하나를 선택해 주세요.',
+          type: 'single',
+          allowCustom: false,
+          options: [
+            '고객 미팅',
+            '강의·발표',
+            '면접',
+            '프로필 촬영',
+            '일상과 모임'
+          ]
+        },
+        {
+          id: 'q7_concern',
+          section: '③ 이미지가 필요한 장면',
+          title: '그 자리에서 주로 느끼는 이미지 고민은 무엇인가요?',
+          hint: '가장 가까운 고민 하나를 골라주세요.',
+          type: 'single',
+          allowCustom: true,
+          customPlaceholder: '직접 입력 (예: 긴장하면 말이 빨라져요)',
+          options: [
+            '전문성과 무게감이 덜 느껴질까 봐',
+            '너무 딱딱하거나 차가워 보일까 봐',
+            '내 강점과 분위기가 잘 안 드러나서',
+            '상황에 맞는 옷차림·스타일링이 어려워서',
+            '사진이나 첫인상에서 어색해 보여서',
+            '직접 입력'
+          ]
+        },
+        {
+          id: 'q8_style',
+          section: '④ 스타일 취향과 이미지 컨설팅 결과',
+          title: '평소 즐겨 입는 스타일은 어떤 쪽에 가까운가요?',
+          hint: '최대 2개까지 선택할 수 있어요.',
+          type: 'multi',
+          max: 2,
+          allowCustom: true,
+          customPlaceholder: '직접 입력 (예: 프레피, 아메카지)',
+          options: [
+            '미니멀·모던',
+            '클래식·포멀',
+            '내추럴·캐주얼',
+            '페미닌·우아한',
+            '시크·도시적인',
+            '직접 입력'
+          ]
+        },
+        {
+          id: 'q9_silhouette',
+          section: '④ 스타일 취향과 이미지 컨설팅 결과',
+          title: '선호하는 실루엣과 소재는 무엇인가요?',
+          hint: '손이 자주 가는 핏과 질감을 골라주세요.',
+          type: 'single',
+          allowCustom: true,
+          customPlaceholder: '직접 입력 (예: 세미 오버핏 코튼)',
+          options: [
+            '체형에 딱 맞는 테일러드·탄탄한 울/코튼',
+            '여유 있게 떨어지는 릴렉스드·린넨/니트',
+            '부드럽게 흐르는 드레이프·실크/시폰',
+            '깔끔한 직선 핏·매트하고 매끈한 소재',
+            '직접 입력'
+          ]
+        },
+        {
+          id: 'q10_diagnosis',
+          section: '④ 스타일 취향과 이미지 컨설팅 결과',
+          title: '이미 알고 계신 퍼스널컬러와 골격진단 결과가 있나요?',
+          hint: '모르셔도 괜찮아요. 입력하신 경우에만 추천에 반영하고, 설문만으로 유형을 판정하지 않아요.',
+          type: 'diagnosis',
+          colors: ['잘 모르겠어요', '봄 웜톤', '여름 쿨톤', '가을 웜톤', '겨울 쿨톤'],
+          bones: ['잘 모르겠어요', '스트레이트', '웨이브', '내추럴']
+        }
+      ];
+
+      const STORAGE_PREFIX = 'jimage_sig_';
+      const BOOKING_KEY = 'jimage_booking_url';
+      const DEFAULT_BOOKING_URL = 'https://m.booking.naver.com/booking/13/bizes/755858';
+      const STEP_KEY = 'jimage_current_step';
+      const VIEW_KEY = 'jimage_current_view';
+
+      const state = {
+        step: 0,
+        view: 'start',
+        answers: {},
+        bookingUrl: ''
+      };
+
+      function loadState() {
+        QUESTIONS.forEach((q) => {
+          const raw = localStorage.getItem(STORAGE_PREFIX + q.id);
+          if (raw) {
+            try {
+              state.answers[q.id] = JSON.parse(raw);
+            } catch (e) {}
+          }
+          if (!state.answers[q.id]) {
+            if (q.type === 'diagnosis') {
+              state.answers[q.id] = { color: '잘 모르겠어요', bone: '잘 모르겠어요' };
+            } else {
+              state.answers[q.id] = { selected: [], custom: '' };
+            }
+          }
+        });
+        const savedStep = parseInt(localStorage.getItem(STEP_KEY) || '0', 10);
+        if (!isNaN(savedStep) && savedStep >= 0 && savedStep < QUESTIONS.length) {
+          state.step = savedStep;
+        }
+        const savedView = localStorage.getItem(VIEW_KEY);
+        if (savedView === 'survey' || savedView === 'result' || savedView === 'start') {
+          state.view = savedView;
+        }
+        state.bookingUrl = localStorage.getItem(BOOKING_KEY) || DEFAULT_BOOKING_URL;
+      }
+
+      function saveAnswer(qId) {
+        localStorage.setItem(STORAGE_PREFIX + qId, JSON.stringify(state.answers[qId]));
+      }
+
+      function setView(viewName) {
+        state.view = viewName;
+        localStorage.setItem(VIEW_KEY, viewName);
+        document.querySelectorAll('.screen').forEach((el) => el.classList.remove('active'));
+        if (viewName === 'start') document.getElementById('screenStart').classList.add('active');
+        if (viewName === 'survey') document.getElementById('screenSurvey').classList.add('active');
+        if (viewName === 'result') document.getElementById('screenResult').classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastBar');
+        el.textContent = msg;
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function resolveSelectedList(qId) {
+        const ans = state.answers[qId] || { selected: [], custom: '' };
+        return (ans.selected || []).map((item) => {
+          if (item === '직접 입력') {
+            return (ans.custom || '').trim() || '나만의 고유한 결';
+          }
+          return item;
+        });
+      }
+
+      function isQuestionValid(q) {
+        const ans = state.answers[q.id];
+        if (!ans) return false;
+        if (q.type === 'diagnosis') {
+          return Boolean(ans.color && ans.bone);
+        }
+        if (!ans.selected || ans.selected.length === 0) return false;
+        if (ans.selected.includes('직접 입력') && !(ans.custom || '').trim()) {
+          return false;
+        }
+        return true;
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[state.step];
+        document.getElementById('qSectionTag').textContent = q.section;
+        document.getElementById('qStepCount').textContent =
+          String(state.step + 1).padStart(2, '0') + ' / ' + String(QUESTIONS.length).padStart(2, '0');
+        document.getElementById('progressFill').style.width = ((state.step + 1) / QUESTIONS.length * 100) + '%';
+        document.getElementById('qTitle').textContent = q.title;
+        document.getElementById('qHint').textContent = q.hint;
+        document.getElementById('limitToast').textContent = '';
+
+        const body = document.getElementById('qBody');
+        body.innerHTML = '';
+
+        const ans = state.answers[q.id];
+
+        if (q.type === 'diagnosis') {
+          const cTitle = document.createElement('div');
+          cTitle.className = 'subblock-title';
+          cTitle.textContent = '퍼스널컬러 결과';
+          body.appendChild(cTitle);
+
+          const cGrid = document.createElement('div');
+          cGrid.className = 'chip-grid';
+          q.colors.forEach((c) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip-btn' + (ans.color === c ? ' selected' : '');
+            btn.textContent = c;
+            btn.addEventListener('click', () => {
+              ans.color = c;
+              saveAnswer(q.id);
+              renderQuestion();
+            });
+            cGrid.appendChild(btn);
+          });
+          body.appendChild(cGrid);
+
+          const bTitle = document.createElement('div');
+          bTitle.className = 'subblock-title';
+          bTitle.textContent = '골격 유형 결과';
+          body.appendChild(bTitle);
+
+          const bGrid = document.createElement('div');
+          bGrid.className = 'chip-grid';
+          q.bones.forEach((b) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip-btn' + (ans.bone === b ? ' selected' : '');
+            btn.textContent = b;
+            btn.addEventListener('click', () => {
+              ans.bone = b;
+              saveAnswer(q.id);
+              renderQuestion();
+            });
+            bGrid.appendChild(btn);
+          });
+          body.appendChild(bGrid);
+        } else {
+          const list = document.createElement('div');
+          list.className = 'options-list';
+
+          q.options.forEach((opt) => {
+            const isSelected = ans.selected.includes(opt);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-btn' + (isSelected ? ' selected' : '');
+            btn.innerHTML = `<span>${opt}</span><span class="option-check">✓</span>`;
+            btn.addEventListener('click', () => {
+              document.getElementById('limitToast').textContent = '';
+              if (q.type === 'single') {
+                ans.selected = [opt];
+              } else {
+                const idx = ans.selected.indexOf(opt);
+                if (idx >= 0) {
+                  ans.selected.splice(idx, 1);
+                } else {
+                  if (ans.selected.length >= q.max) {
+                    document.getElementById('limitToast').textContent = `최대 ${q.max}개까지 선택할 수 있어요.`;
+                    return;
+                  }
+                  ans.selected.push(opt);
+                }
+              }
+              saveAnswer(q.id);
+              renderQuestion();
+            });
+            list.appendChild(btn);
+          });
+          body.appendChild(list);
+
+          if (q.allowCustom) {
+            const wrap = document.createElement('div');
+            wrap.className = 'custom-input-wrap' + (ans.selected.includes('직접 입력') ? ' visible' : '');
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'text-input';
+            input.maxLength = 40;
+            input.placeholder = q.customPlaceholder || '직접 입력해 주세요';
+            input.value = ans.custom || '';
+            input.addEventListener('input', (e) => {
+              ans.custom = e.target.value;
+              saveAnswer(q.id);
+              updateNavState();
+            });
+            wrap.appendChild(input);
+            body.appendChild(wrap);
+          }
+        }
+
+        const btnNext = document.getElementById('btnNext');
+        btnNext.textContent = state.step === QUESTIONS.length - 1 ? '결과 보기' : '다음';
+        updateNavState();
+      }
+
+      function updateNavState() {
+        const q = QUESTIONS[state.step];
+        document.getElementById('btnNext').disabled = !isQuestionValid(q);
+      }
+
+      function stripEnding(phrase) {
+        return phrase
+          .replace(/느껴지는$/, '느낌')
+          .replace(/감각적인$/, '감각')
+          .replace(/다가서기 쉬운$/, '친근함')
+          .replace(/당당한$/, '당당함')
+          .replace(/깔끔한$/, '깔끔함')
+          .replace(/설득력 있는$/, '설득력');
+      }
+
+      function buildColorAdvice(color, desired, scene) {
+        const colorMap = {
+          '봄 웜톤': '아이보리·웜 베이지·피치 베이지처럼 맑고 따뜻한 뉴트럴 톤을 베이스로 두고, 카멜이나 코랄 포인트로 생기 있는 인상을 더해 보세요.',
+          '여름 쿨톤': '소프트 화이트·스카이 블루·라벤더 그레이처럼 채도가 낮고 맑은 쿨 톤을 중심으로 매치하면 단정하고 세련된 분위기가 살아납니다.',
+          '가을 웜톤': '오트밀·카키·브라운·버건디처럼 깊이감 있는 웜 뉴트럴 조합이 차분한 무게감과 고급스러운 무드를 만들어 줍니다.',
+          '겨울 쿨톤': '크리스피 화이트·블랙·네이비·차콜의 선명한 대비를 활용하면 또렷하고 신뢰감 있는 시선이 자연스럽게 모입니다.'
+        };
+        if (color && color !== '잘 모르겠어요' && colorMap[color]) {
+          return `${color} 진단 결과를 바탕으로, ${colorMap[color]}`;
+        }
+        const d0 = desired[0] || '신뢰감이 느껴지는';
+        if (d0.includes('신뢰') || d0.includes('지적') || d0.includes('단정')) {
+          return `${scene} 자리에서는 아이보리·네이비·차콜 같은 차분한 뉴트럴 톤 조합을 추천해요. 상의에 밝은 아이보리를 두면 얼굴빛이 환하고 정돈돼 보입니다.`;
+        }
+        if (d0.includes('온화') || d0.includes('친근')) {
+          return `에크루·소프트 베이지·더스티 블루처럼 부드러운 톤온톤 조합을 선택해 보세요. 대비를 줄이면 첫인상의 긴장감이 자연스럽게 풀립니다.`;
+        }
+        return `웜 아이보리와 딥 차콜 또는 모카 브라운을 7:3 비율로 맞추고, 작은 골드·실버 액세서리로 ${d0} 포인트를 남겨 보세요.`;
+      }
+
+      function buildSilhouetteAdvice(bone, prefSilhouette, scene) {
+        const boneMap = {
+          '스트레이트': '어깨선이 깔끔하게 떨어지는 셋업 재킷과 군더더기 없는 I라인 팬츠·스커트, 탄탄하고 매끈한 울·포플린 소재가 장점을 가장 잘 살려줍니다.',
+          '웨이브': '하이웨이스트 라인으로 중심을 살리고, 부드럽게 흐르는 블라우스나 가벼운 트위드·니트 소재를 매치하면 여리하고 세련된 균형이 잡힙니다.',
+          '내추럴': '어깨와 기장에 여유가 있는 롱 재킷이나 직선적인 릴렉스드 핏, 린넨·부클레·캐시미어처럼 자연스러운 질감이 있는 소재가 멋스럽게 어울립니다.'
+        };
+        if (bone && bone !== '잘 모르겠어요' && boneMap[bone]) {
+          return `${bone} 골격 유형에 맞춰 ${boneMap[bone]} (${prefSilhouette} 취향과도 잘 이어집니다.)`;
+        }
+        return `평소 선호하시는 ‘${prefSilhouette}’ 감각을 유지하되, ${scene}에서는 상의 넥라인과 어깨선이 흐트러지지 않는 적당한 두께감의 소재를 고르면 완성도가 높아집니다.`;
+      }
+
+      function buildGroomingAdvice(desired, scene) {
+        if (scene === '프로필 촬영') {
+          return '잔머리를 정돈한 깔끔한 헤어 라인과 과하지 않은 음영 메이크업(또는 눈썹·피부 톤 정돈)으로 카메라 조명 아래에서도 윤곽이 또렷하게 남도록 준비해 보세요.';
+        }
+        if (scene === '강의·발표') {
+          return '시선이 얼굴에 머물 수 있게 앞머리·옆머리를 가볍게 넘겨 이마나 눈썹선을 드러내고, 입술·피부 혈색이 흐려 보이지 않도록 톤을 한 단계 또렷하게 맞춰 주세요.';
+        }
+        if (desired.some((d) => d.includes('카리스마') || d.includes('세련'))) {
+          return '볼륨보다 결을 정돈한 슬릭한 헤어와 정교한 눈썹·립 라인 정리로 군더더기 없는 도시적 인상을 만들어 보세요.';
+        }
+        return '자연스러운 윤기가 도는 피부 표현과 목선이 깔끔하게 드러나는 헤어 정돈으로, 가까이서 마주해도 편안하고 단정한 인상을 남겨 보세요.';
+      }
+
+      function buildAttitudeAdvice(values, strengths, scene, concern) {
+        const v0 = values[0] || '신뢰와 진정성';
+        const s0 = strengths[0] || '차분한 경청과 공감';
+        if (concern.includes('무게감') || concern.includes('어려')) {
+          return `말끝을 흐리지 않고 한 문장을 짧게 끊어 마무리해 보세요. 첫인사 뒤 1초 멈춤을 두면 ‘${v0}’의 무게감이 자연스럽게 전달됩니다.`;
+        }
+        if (concern.includes('딱딱') || concern.includes('차가워')) {
+          return `핵심을 말하기 전 상대의 말에 짧은 고개 끄덕임과 부드러운 시선 맞춤을 먼저 건네 보세요. ‘${s0}’ 강점이 훨씬 따뜻하게 읽힙니다.`;
+        }
+        return `${scene} 시작 30초 동안 어깨 힘을 풀고 시선을 정면에 둔 채, 평소 강점인 ‘${s0}’을 살려 상대의 핵심을 한 번 되짚어 주는 태도가 좋습니다.`;
+      }
+
+      function buildResultData() {
+        const values = resolveSelectedList('q1_values');
+        const strengths = resolveSelectedList('q2_strengths');
+        const currents = resolveSelectedList('q3_current');
+        const desired = resolveSelectedList('q4_desired');
+        const keep = resolveSelectedList('q5_keep')[0] || '차분하고 안정적인 톤';
+        const scene = resolveSelectedList('q6_scene')[0] || '고객 미팅';
+        const concern = resolveSelectedList('q7_concern')[0] || '';
+        const styles = resolveSelectedList('q8_style');
+        const silhouette = resolveSelectedList('q9_silhouette')[0] || '깔끔한 핏';
+        const diag = state.answers['q10_diagnosis'] || { color: '잘 모르겠어요', bone: '잘 모르겠어요' };
+
+        const vMain = values[0] || '신뢰와 진정성';
+        const dMain = desired[0] || '신뢰감이 느껴지는';
+        const dSub = desired[1] || '';
+        const sMain = strengths[0] || '차분한 경청과 공감';
+
+        // 1. 시그니처 이미지 문장
+        const sentence = dSub
+          ? `‘${vMain}’을 바탕으로, ${dMain} 동시에 ${dSub} 결을 남기는 이미지`
+          : `‘${vMain}’의 태도로, 만나는 이에게 ${dMain} 인상을 남기는 이미지`;
+
+        // 2. 키워드 3개 (강점 + 원하는 인상에서 뽑고 연결된 응답 표시)
+        const kwCandidates = [
+          { word: sMain.split('과 ')[0].split('와 ')[0], source: `강점 · ${sMain}` },
+          { word: stripEnding(dMain), source: `원하는 인상 · ${dMain}` },
+          { word: dSub ? stripEnding(dSub) : (strengths[1] || vMain), source: dSub ? `원하는 인상 · ${dSub}` : (strengths[1] ? `강점 · ${strengths[1]}` : `가치 · ${vMain}`) }
+        ];
+
+        // 3. 살릴 점 & 조정할 점
+        const currSummary = currents.join(', ') || '차분하고 자연스러운 인상';
+        const keepText = `현재 자주 듣는 ‘${currSummary}’ 속의 ‘${keep}’은 원하는 방향(${desired.join(', ')})과도 잘 맞닿아 있습니다. 이 본래의 결은 억지로 바꾸지 말고 그대로 중심축으로 가져가세요.`;
+
+        let adjustText = '';
+        if (concern.includes('무게감')) {
+          adjustText = `${scene} 자리에서는 편안함 위에 ‘정돈된 구조감’을 한 겹 더하는 것이 핵심입니다. 넥라인·재킷 핏·말의 끝맺음만 또렷하게 잡아도 가벼워 보이는 인상이 단단해집니다.`;
+        } else if (concern.includes('딱딱') || concern.includes('차가워')) {
+          adjustText = `${scene}에서는 단정함은 유지하되 색감과 소재의 경도를 조금 낮춰 보세요. 부드러운 아이보리·베이지 톤과 첫마디의 여유 있는 호흡이 거리감을 줄여줍니다.`;
+        } else if (concern.includes('강점')) {
+          adjustText = `${scene}에서 ‘${sMain}’이 묻히지 않도록 시선이 모이는 상반신(컬러·넥라인)에 포인트를 하나만 두고, 대화 초반에 내 기준을 한 문장으로 먼저 꺼내 보세요.`;
+        } else if (concern.includes('스타일링')) {
+          adjustText = `${scene}용 기본 공식 2벌만 미리 정해 두면 고민이 사라집니다. 평소 즐기는 ‘${styles.join('·') || '단정한'}’ 스타일에서 핏과 소재만 한 단계 정돈해 보세요.`;
+        } else if (concern.includes('사진') || concern.includes('어색')) {
+          adjustText = `${scene}에서는 과한 연출보다 ‘${keep}’이 드러나는 자연스러운 각도와 표정이 가장 설득력 있습니다. 턱을 살짝 당기고 시선을 렌즈 너머 사람에게 둔다고 생각해 보세요.`;
+        } else {
+          adjustText = `${scene}에서는 ‘${concern}’에 대한 부담을 줄이기 위해, 의상의 톤을 2가지 이내로 정돈하고 말의 속도를 한 박자만 늦춰 보세요.`;
+        }
+
+        // 4. 디렉팅 4가지
+        const directing = [
+          { cat: '의상 컬러 조합', body: buildColorAdvice(diag.color, desired, scene) },
+          { cat: '실루엣 · 소재', body: buildSilhouetteAdvice(diag.bone, silhouette, scene) },
+          { cat: '헤어 · 메이크업 / 그루밍', body: buildGroomingAdvice(desired, scene) },
+          { cat: '말과 태도', body: buildAttitudeAdvice(values, strengths, scene, concern) }
+        ];
+
+        // 5. 퍼스널브랜딩 문구 (사용자 정보만 사용, 직함/경력 임의 생성 금지)
+        const oneLiner = `${vMain}을 중심에 두고, ${sMain}으로 ${dMain} 결과를 함께 만드는 사람입니다.`;
+        const speech = `안녕하세요. 저는 일과 관계에서 ‘${vMain}’을 가장 중요하게 생각합니다. 평소 ‘${sMain}’을 강점으로 삼아 상대의 이야기를 정확히 읽고 풀어내는 편이고요. 오늘 ${scene} 자리에서도 편안하지만 믿고 맡길 수 있는 시간으로 함께하겠습니다.`;
+
+        return {
+          sentence,
+          scene,
+          diag,
+          kwCandidates,
+          keepText,
+          adjustText,
+          directing,
+          oneLiner,
+          speech,
+          values,
+          strengths,
+          currents,
+          desired,
+          keep,
+          concern,
+          styles,
+          silhouette
+        };
+      }
+
+      function renderResult() {
+        const res = buildResultData();
+        document.getElementById('resSentence').textContent = res.sentence;
+        const diagNote = (res.diag.color !== '잘 모르겠어요' || res.diag.bone !== '잘 모르겠어요')
+          ? ` · 진단 반영(${res.diag.color} / ${res.diag.bone})`
+          : '';
+        document.getElementById('resSceneNote').textContent = `적용 장면: ${res.scene}${diagNote}`;
+
+        const kwEl = document.getElementById('resKeywords');
+        kwEl.innerHTML = '';
+        res.kwCandidates.forEach((k) => {
+          const div = document.createElement('div');
+          div.className = 'keyword-item';
+          div.innerHTML = `<div class="keyword-word"># ${k.word}</div><div class="keyword-source">${k.source}</div>`;
+          kwEl.appendChild(div);
+        });
+
+        document.getElementById('resKeep').textContent = res.keepText;
+        document.getElementById('resAdjust').textContent = res.adjustText;
+        document.getElementById('resDirectingTitle').textContent = `${res.scene} 이미지 디렉팅`;
+
+        const dirEl = document.getElementById('resDirecting');
+        dirEl.innerHTML = '';
+        res.directing.forEach((d) => {
+          const row = document.createElement('div');
+          row.className = 'directing-row';
+          row.innerHTML = `<div class="directing-cat">${d.cat}</div><p class="directing-body">${d.body}</p>`;
+          dirEl.appendChild(row);
+        });
+
+        document.getElementById('resOneLiner').textContent = res.oneLiner;
+        document.getElementById('resSpeechLabel').textContent = `${res.scene}에서 말할 20초 자기소개`;
+        document.getElementById('resSpeech').textContent = res.speech;
+
+        refreshBookingButton();
+      }
+
+      function refreshBookingButton() {
+        const btn = document.getElementById('btnConsult');
+        const url = (state.bookingUrl || '').trim();
+        document.getElementById('bookingUrlInput').value = url;
+        if (url && /^https?:\/\//i.test(url)) {
+          btn.href = url;
+          btn.style.display = 'inline-flex';
+        } else {
+          btn.style.display = 'none';
+        }
+      }
+
+      function buildSummaryText() {
+        const r = buildResultData();
+        return [
+          `[J&Image | 제이앤이미지 — 나의 시그니처 이미지]`,
+          ``,
+          `■ 시그니처 이미지`,
+          r.sentence,
+          ``,
+          `■ 이미지 키워드 3`,
+          ...r.kwCandidates.map((k) => `- ${k.word} (${k.source})`),
+          ``,
+          `■ 살릴 점 & 조정할 점`,
+          `- 살릴 점: ${r.keepText}`,
+          `- 조정할 점: ${r.adjustText}`,
+          ``,
+          `■ ${r.scene} 이미지 디렉팅`,
+          ...r.directing.map((d) => `- ${d.cat}: ${d.body}`),
+          ``,
+          `■ 퍼스널브랜딩 문구`,
+          `- 한 줄 소개: ${r.oneLiner}`,
+          `- 20초 자기소개: ${r.speech}`,
+          ``,
+          `■ 설문 응답 요약`,
+          `- 가치: ${r.values.join(', ')}`,
+          `- 강점: ${r.strengths.join(', ')}`,
+          `- 현재 인상: ${r.currents.join(', ')} / 살릴 점: ${r.keep}`,
+          `- 원하는 인상: ${r.desired.join(', ')}`,
+          `- 주요 장면/고민: ${r.scene} / ${r.concern}`,
+          `- 스타일/실루엣: ${r.styles.join(', ')} / ${r.silhouette}`,
+          `- 퍼스널컬러/골격: ${r.diag.color} / ${r.diag.bone}`
+        ].join('\n');
+      }
+
+      // Events
+      document.getElementById('btnStart').addEventListener('click', () => {
+        state.step = 0;
+        localStorage.setItem(STEP_KEY, '0');
+        renderQuestion();
+        setView('survey');
+      });
+
+      document.getElementById('btnPrev').addEventListener('click', () => {
+        if (state.step === 0) {
+          setView('start');
+          return;
+        }
+        state.step -= 1;
+        localStorage.setItem(STEP_KEY, String(state.step));
+        renderQuestion();
+      });
+
+      document.getElementById('btnNext').addEventListener('click', () => {
+        if (!isQuestionValid(QUESTIONS[state.step])) return;
+        if (state.step < QUESTIONS.length - 1) {
+          state.step += 1;
+          localStorage.setItem(STEP_KEY, String(state.step));
+          renderQuestion();
+        } else {
+          renderResult();
+          setView('result');
+        }
+      });
+
+      document.getElementById('btnEdit').addEventListener('click', () => {
+        state.step = 0;
+        localStorage.setItem(STEP_KEY, '0');
+        renderQuestion();
+        setView('survey');
+      });
+
+      document.getElementById('btnCopy').addEventListener('click', () => {
+        const text = buildSummaryText();
+        const panel = document.getElementById('copyPanel');
+        const preview = document.getElementById('copyPreview');
+        preview.textContent = text;
+        panel.classList.add('open');
+
+        let copied = false;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        try {
+          copied = document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+
+        showToast(copied ? '요약을 복사했어요. 아래에서도 확인할 수 있어요.' : '아래 요약을 길게 눌러 복사해 주세요.');
+      });
+
+      document.getElementById('btnToggleBooking').addEventListener('click', () => {
+        document.getElementById('bookingPanel').classList.toggle('open');
+      });
+
+      document.getElementById('btnSaveBooking').addEventListener('click', () => {
+        const val = document.getElementById('bookingUrlInput').value.trim();
+        if (val && !/^https?:\/\//i.test(val)) {
+          showToast('https:// 또는 http://로 시작하는 주소를 입력해 주세요.');
+          return;
+        }
+        state.bookingUrl = val;
+        if (val) {
+          localStorage.setItem(BOOKING_KEY, val);
+          showToast('예약 링크를 저장했어요.');
+        } else {
+          localStorage.removeItem(BOOKING_KEY);
+          showToast('예약 링크를 비웠어요.');
+        }
+        refreshBookingButton();
+      });
+
+      // Init
+      loadState();
+      if (state.view === 'survey') {
+        renderQuestion();
+        setView('survey');
+      } else if (state.view === 'result' && QUESTIONS.every(isQuestionValid)) {
+        renderResult();
+        setView('result');
+      } else {
+        setView('start');
+      }
+    })();
+  </script>
+</body>
+</html>
