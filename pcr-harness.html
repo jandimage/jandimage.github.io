@@ -2113,8 +2113,9 @@ window.__SEASONS = [{"id": "spring", "ko": "봄 웜톤", "en": "Spring Warm"}, {
     var body = {};
     try { body = (opts && opts.body) ? JSON.parse(opts.body) : {}; } catch (e) {}
     if (u.indexOf('api/admin/list') >= 0) return respond({ ok: true, applications: [] });
-    if (u.indexOf('api/pc/types/') >= 0 && method === 'POST') {
-      var id = u.split('/api/pc/types/')[1].split('?')[0];
+    var tm = u.match(/api\/pc\/types\/([^\/?]+)/);
+    if (tm && method === 'POST') {
+      var id = tm[1];
       var t = store.types.filter(function(x){ return x.id === id; })[0];
       if (!t) return respond({ ok: false, error: 'not found' }, false);
       ['name_ko','name_en','characteristics','description','styling_advice','caution'].forEach(function(k){ if (body[k] != null) t[k] = body[k]; });
@@ -2125,7 +2126,8 @@ window.__SEASONS = [{"id": "spring", "ko": "봄 웜톤", "en": "Spring Warm"}, {
     if (u.indexOf('api/pc/types') >= 0) return respond({ ok: true, types: store.types, seasons: window.__SEASONS });
     if (u.indexOf('api/pc/reports') >= 0) {
       if (method === 'POST' && /\/delete$/.test(u)) {
-        var did = u.split('/api/pc/reports/')[1].split('/')[0];
+        var dm = u.match(/api\/pc\/reports\/([^\/?]+)\/delete/);
+        var did = dm ? dm[1] : '';
         store.reports = store.reports.filter(function(r){ return r.id !== did; });
         return respond({ ok: true });
       }
@@ -2392,7 +2394,7 @@ function fetchAdminJson(path, opts){
     }
     PCR.lastSel[key] = sel.value;
     PCR.desc[key] = null;
-    if (key === 'third' && v && !$('pcrSecond').value) {
+    if ($('pcrThird').value && !$('pcrSecond').value) {
       pcrMsg('3rd Color를 선택하셨습니다. 2nd Color도 함께 선택해 주세요.', false);
     } else {
       pcrMsg('');
@@ -2670,5 +2672,8 @@ window.addEventListener('load', function(){
   document.getElementById('adminGate').hidden = true;
   admShowTab('pc');
 });
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  setTimeout(function(){ try { document.getElementById('adminPanel').hidden = false; admShowTab('pc'); } catch(e) {} }, 0);
+}
 </script>
 </body></html>
