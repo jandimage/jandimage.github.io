@@ -1964,6 +1964,8 @@
   .pcr-sec-head { margin: 20px 0 6px; padding-top: 12px; border-top: 1px solid #303437; }
   .pcr-sec-eyebrow { font-family: 'Bodoni Moda', Georgia, serif; font-size: 12px; letter-spacing: 0.14em; color: #303437; }
   .pcr-sec-ko { font-size: 11px; color: #62686C; margin-left: 8px; }
+  .pcr-diag { margin: 6px 0 8px; font-size: 12px; color: #303437; }
+  .pcr-diag-label { display: inline-block; margin-right: 8px; font-size: 10.5px; letter-spacing: 0.08em; color: #62686C; }
   .pcr-sg-img { margin: 12px 0 2px; }
   .pcr-sg-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #FFFFFF; border: 1px solid #E3E4E6; }
   .pcr-sg-img figcaption { margin-top: 4px; font-size: 10px; color: #62686C; }
@@ -2385,9 +2387,9 @@ function fetchAdminJson(path, opts){
   function pcrUiBlank() {
     return {
       sections: { color: true, sg: true, bf: true },
-      sgSeason: '', sgGender: '', sgText: {}, sgMemo: '',
+      sgSeason: '', sgGender: '', sgText: {}, sgMemo: '', sgShow: {},
       bfFrame: '', bfGender: '', bfText: {}, bfMemo: '',
-      bfShow: { body: true, signature: true, casual: true, business: true },
+      bfShow: { body: true, direction: true, signature: true, casual: true, business: true },
       bfPicks: { signature: null, casual: null, business: null }
     };
   }
@@ -2400,6 +2402,7 @@ function fetchAdminJson(path, opts){
     var sg = notes.sg || {};
     ui.sgText = sg.text || {};
     ui.sgMemo = sg.memo || '';
+    ui.sgShow = sg.show || {};
     if (sg.id) {
       var p = String(sg.id).split('_');
       ui.sgSeason = p[0] || '';
@@ -2417,6 +2420,7 @@ function fetchAdminJson(path, opts){
     var sh = bf.show || {};
     ui.bfShow = {
       body: sh.body !== false,
+      direction: sh.direction !== false,
       signature: sh.signature !== false,
       casual: sh.casual !== false,
       business: sh.business !== false
@@ -2666,6 +2670,29 @@ function fetchAdminJson(path, opts){
 
   /* ---------------- season & gender styling ---------------- */
 
+  function pcrDiagLine() {
+    var parts = [];
+    var keys = [['first', '1st'], ['second', '2nd'], ['third', '3rd']];
+    for (var i = 0; i < keys.length; i++) {
+      var el = $(PCR_SEL[keys[i][0]]);
+      var t = el && PCR.byId[el.value];
+      if (t) parts.push(keys[i][1] + ' ' + t.name_ko);
+    }
+    if (!parts.length) return '';
+    return '<p class="pcr-diag"><span class="pcr-diag-label">최종 진단 결과</span>' + pcrEsc(parts.join('  ·  ')) + '</p>';
+  }
+
+  function pcrSgShowIncluded(k) {
+    var sh = PCR.ui.sgShow || {};
+    return sh[k] !== false;
+  }
+
+  function pcrOnSgShow(k, checked) {
+    if (!PCR.ui.sgShow) PCR.ui.sgShow = {};
+    PCR.ui.sgShow[k] = !!checked;
+    pcrRenderPreview();
+  }
+
   function pcrSgFieldValue(t, k) {
     var tx = PCR.ui.sgText || {};
     if (tx[k] !== undefined) return tx[k];
@@ -2680,12 +2707,24 @@ function fetchAdminJson(path, opts){
     var makeupKo = isWoman ? '메이크업' : '그루밍';
     var assets = t.assets || {};
 
+    var figMeta = [
+      ['palette', 'COLOR BOARD', '컬러보드'],
+      ['image-reference', 'IMAGE REFERENCE', '이미지 사례'],
+      ['makeup', 'MAKEUP', '메이크업'],
+      ['fashion', 'FASHION STYLING', '패션 스타일링'],
+      ['accessories', 'ACCESSORIES', '소품 · 메탈']
+    ];
     var figs = [];
-    if (assets.palette && assets.palette.path) figs.push(['COLOR BOARD', '컬러보드', assets.palette.path]);
-    if (assets['image-reference'] && assets['image-reference'].path) figs.push(['IMAGE REFERENCE', '이미지 사례', assets['image-reference'].path]);
-    if (isWoman && assets.makeup && assets.makeup.path) figs.push(['MAKEUP', '메이크업', assets.makeup.path]);
-    if (assets.fashion && assets.fashion.path) figs.push(['FASHION STYLING', '패션 스타일링', assets.fashion.path]);
-    if (assets.accessories && assets.accessories.path) figs.push(['ACCESSORIES', '소품 · 메탈', assets.accessories.path]);
+    var figChecks = '';
+    figMeta.forEach(function (fm) {
+      var key = fm[0], a = assets[key];
+      if (!a || !a.path) return;
+      if (key === 'makeup' && !isWoman) return;
+      var on = pcrSgShowIncluded(key);
+      figChecks += '<label><input type="checkbox" data-sgshow="' + key + '"' + (on ? ' checked' : '') +
+        ' onclick="pcrOnSgShow(\'' + key + '\',this.checked)"> ' + pcrEsc(fm[2]) + '</label>';
+      if (on) figs.push([fm[1], fm[2], a.path]);
+    });
 
     var figHtml = '';
     figs.forEach(function (f) {
@@ -2718,7 +2757,7 @@ function fetchAdminJson(path, opts){
       return '<p class="pcr-label">' + label + '</p>' + txt(k, cls);
     }
 
-    var editHtml = '';
+    var editHtml = '<p class="pcr-label">표시할 이미지</p><div class="pcr-check-row">' + figChecks + '</div>';
     fields.forEach(function (k) {
       editHtml += '<label class="pcr-edlab">' + labels[k] +
         '<textarea data-sgfield="' + k + '">' + pcrEsc(pcrSgFieldValue(t, k)) + '</textarea></label>';
@@ -2731,7 +2770,8 @@ function fetchAdminJson(path, opts){
         '<span class="pcr-sec-eyebrow">PERSONAL COLOR STYLING</span><span class="pcr-sec-ko">계절별 퍼스널컬러 스타일링</span>' +
       '</div>' +
       '<div class="pcr-name"><span class="pcr-name-ko">' + pcrEsc(t.name_ko) + '</span><span class="pcr-name-en">' + pcrEsc(t.name_en) + '</span></div>' +
-      '<p class="pcr-char">' + (kw ? pcrEsc(kw) + ' · ' : '') + pcrEsc(t.season + ' / ' + t.gender) + '</p>' +
+      pcrDiagLine() +
+      (kw ? '<p class="pcr-char">' + pcrEsc(kw) + '</p>' : '') +
       '<p class="pcr-label">SEASON DESCRIPTION</p>' + txt('description') +
       '<p class="pcr-label">RECOMMENDED COLORS</p><p class="pcr-text">' + pcrEsc(rec) + '</p>' +
       '<p class="pcr-label">BASIC COLORS</p><p class="pcr-text">' + pcrEsc(bas) + '</p>' +
@@ -2786,16 +2826,22 @@ function fetchAdminJson(path, opts){
       }
     });
 
-    function gridHTML(sec, heading) {
+    function gridHTML(sec, heading, textKey) {
       var arr = assets[sec] || [];
       var cells = '';
       arr.forEach(function (a, i) {
         if (!pcrBfPickIncluded(sec, i)) return;
         cells += '<figure><img src="' + A + pcrEsc(a.path) + '" alt="' + pcrEsc(a.label || sec) + '" loading="lazy"></figure>';
       });
-      if (!cells) return '';
-      return '<h4 class="pcr-bf-h">' + heading + '</h4><div class="pcr-bf-grid">' + cells + '</div>';
+      var intro = textKey ? '<p class="pcr-text" data-bfview="' + textKey + '">' + pcrEsc(pcrBfFieldValue(t, textKey)).replace(/\n/g, '<br>') + '</p>' : '';
+      if (!cells && !intro) return '';
+      return '<h4 class="pcr-bf-h">' + heading + '</h4>' + intro +
+        (cells ? '<div class="pcr-bf-grid">' + cells + '</div>' : '');
     }
+
+    var memo = PCR.ui.bfMemo || '';
+    var memoView = '<div class="pcr-memo-block" id="pcrBfMemoBlock"' + (memo ? '' : ' style="display:none"') +
+      '><p class="pcr-label">CONSULTANT NOTE</p><p class="pcr-memo-text" data-bfmemoview="1">' + pcrEsc(memo) + '</p></div>';
 
     var parts = '';
     if (show.body) {
@@ -2804,18 +2850,25 @@ function fetchAdminJson(path, opts){
         '<div><p class="pcr-text">' + pcrEsc(pcrBfFieldValue(t, 'description')) + '</p>' +
         '<dl class="pcr-bf-chars" style="margin-top:8px;">' + chars + '</dl></div></div>';
     }
-    if (show.signature) parts += gridHTML('signature', '2. Signature Styling');
-    if (show.casual) parts += gridHTML('casual', '3. Casual Styling');
-    if (show.business) parts += gridHTML('business', '4. Business Styling');
-
-    var memo = PCR.ui.bfMemo || '';
+    if (show.direction) {
+      parts += '<h4 class="pcr-bf-h">2. Styling Direction</h4>' +
+        '<dl class="pcr-bf-styling">' + stylingRows + '</dl>' +
+        (kw ? '<p class="pcr-label">IMAGE KEYWORDS</p><p class="pcr-kw">' + pcrEsc(kw) + '</p>' : '') +
+        '<p class="pcr-label">STYLING DIRECTION</p><p class="pcr-text" data-bfview="styling_direction">' + pcrEsc(pcrBfFieldValue(t, 'styling_direction')).replace(/\n/g, '<br>') + '</p>' +
+        '<p class="pcr-label">ADJUSTMENT POINT</p><p class="pcr-text" data-bfview="avoid_or_adjust">' + pcrEsc(pcrBfFieldValue(t, 'avoid_or_adjust')).replace(/\n/g, '<br>') + '</p>' +
+        memoView;
+    }
+    if (show.signature) parts += gridHTML('signature', '3. Signature Styling');
+    if (show.casual) parts += gridHTML('casual', '4. Casual Styling', 'casual_styling');
+    if (show.business) parts += gridHTML('business', '5. Business Styling', 'business_styling');
 
     /* editing controls */
     var showBox = '<div class="pcr-check-row">' +
       '<label><input type="checkbox" data-bfshow="body"' + (show.body ? ' checked' : '') + ' onclick="pcrOnBfShow(\'body\',this.checked)"> 1. 골격 결과</label>' +
-      '<label><input type="checkbox" data-bfshow="signature"' + (show.signature ? ' checked' : '') + ' onclick="pcrOnBfShow(\'signature\',this.checked)"> 2. Signature Styling</label>' +
-      '<label><input type="checkbox" data-bfshow="casual"' + (show.casual ? ' checked' : '') + ' onclick="pcrOnBfShow(\'casual\',this.checked)"> 3. Casual Styling</label>' +
-      '<label><input type="checkbox" data-bfshow="business"' + (show.business ? ' checked' : '') + ' onclick="pcrOnBfShow(\'business\',this.checked)"> 4. Business Styling</label>' +
+      '<label><input type="checkbox" data-bfshow="direction"' + (show.direction ? ' checked' : '') + ' onclick="pcrOnBfShow(\'direction\',this.checked)"> 2. Styling Direction</label>' +
+      '<label><input type="checkbox" data-bfshow="signature"' + (show.signature ? ' checked' : '') + ' onclick="pcrOnBfShow(\'signature\',this.checked)"> 3. Signature Styling</label>' +
+      '<label><input type="checkbox" data-bfshow="casual"' + (show.casual ? ' checked' : '') + ' onclick="pcrOnBfShow(\'casual\',this.checked)"> 4. Casual Styling</label>' +
+      '<label><input type="checkbox" data-bfshow="business"' + (show.business ? ' checked' : '') + ' onclick="pcrOnBfShow(\'business\',this.checked)"> 5. Business Styling</label>' +
       '</div>';
 
     var picksBox = '';
@@ -2838,7 +2891,7 @@ function fetchAdminJson(path, opts){
       '<label class="pcr-edlab">Casual Styling<textarea data-bffield="casual_styling">' + pcrEsc(pcrBfFieldValue(t, 'casual_styling')) + '</textarea></label>' +
       '<label class="pcr-edlab">Business Styling<textarea data-bffield="business_styling">' + pcrEsc(pcrBfFieldValue(t, 'business_styling')) + '</textarea></label>' +
       '<label class="pcr-edlab">조정 포인트<textarea data-bffield="avoid_or_adjust">' + pcrEsc(pcrBfFieldValue(t, 'avoid_or_adjust')) + '</textarea></label>' +
-      '<label class="pcr-edlab">상담 메모<textarea data-bfmemo="1">' + pcrEsc(memo) + '</textarea></label>';
+      '<label class="pcr-edlab">고객별 메모 (관찰 사항 · 신체 비율과 스타일링 특이사항 · 선호 이미지 · 추가 상담)<textarea data-bfmemo="1">' + pcrEsc(memo) + '</textarea></label>';
 
     return '<section class="pcr-block pcr-bf-block">' +
       '<div class="pcr-sec-head">' +
@@ -2848,14 +2901,6 @@ function fetchAdminJson(path, opts){
       '<div class="pcr-bf-name">' + pcrEsc(t.name_ko) + ' <span class="pcr-name-en">' + pcrEsc(t.name_en) + '</span></div>' +
       '<p class="pcr-bf-concept">STYLE CONCEPT · ' + pcrEsc(t.style_concept) + '</p>' +
       parts +
-      '<h4 class="pcr-bf-h">Styling Direction</h4>' +
-      '<dl class="pcr-bf-styling">' + stylingRows + '</dl>' +
-      (kw ? '<p class="pcr-label">IMAGE KEYWORDS</p><p class="pcr-kw">' + pcrEsc(kw) + '</p>' : '') +
-      '<p class="pcr-label">STYLING DIRECTION</p><p class="pcr-text" data-bfview="styling_direction">' + pcrEsc(pcrBfFieldValue(t, 'styling_direction')).replace(/\n/g, '<br>') + '</p>' +
-      '<p class="pcr-label">CASUAL STYLING</p><p class="pcr-text" data-bfview="casual_styling">' + pcrEsc(pcrBfFieldValue(t, 'casual_styling')).replace(/\n/g, '<br>') + '</p>' +
-      '<p class="pcr-label">BUSINESS STYLING</p><p class="pcr-text" data-bfview="business_styling">' + pcrEsc(pcrBfFieldValue(t, 'business_styling')).replace(/\n/g, '<br>') + '</p>' +
-      '<p class="pcr-label">ADJUSTMENT POINT</p><p class="pcr-text" data-bfview="avoid_or_adjust">' + pcrEsc(pcrBfFieldValue(t, 'avoid_or_adjust')).replace(/\n/g, '<br>') + '</p>' +
-      '<div class="pcr-memo-block" id="pcrBfMemoBlock"' + (memo ? '' : ' style="display:none"') + '><p class="pcr-label">CONSULTANT NOTE</p><p class="pcr-memo-text" data-bfmemoview="1">' + pcrEsc(memo) + '</p></div>' +
       '<p class="pcr-doc-note">골격분석은 스타일링을 위한 참고 분류이며 개인에 따라 특성이 다를 수 있습니다.</p>' +
       '<details class="pcr-edbox"><summary>골격 섹션 · 이미지 선택 및 문구 수정 (원본 라이브러리에는 저장되지 않음)</summary>' + editHtml + '</details>' +
       '</section>';
@@ -3037,7 +3082,7 @@ function fetchAdminJson(path, opts){
         desc: descOut,
         memo: ($('pcrMemo').value || '').trim(),
         sections: PCR.ui.sections,
-        sg: { id: sgId, text: PCR.ui.sgText || {}, memo: (PCR.ui.sgMemo || '').slice(0, 2000) },
+        sg: { id: sgId, text: PCR.ui.sgText || {}, memo: (PCR.ui.sgMemo || '').slice(0, 2000), show: PCR.ui.sgShow || {} },
         bf: { id: bfId, text: PCR.ui.bfText || {}, memo: (PCR.ui.bfMemo || '').slice(0, 2000), show: PCR.ui.bfShow, picks: picks }
       }
     };
@@ -3095,6 +3140,8 @@ function fetchAdminJson(path, opts){
     var clone = doc.cloneNode(true);
     var eds = clone.querySelectorAll('.pcr-edbox');
     for (var i = 0; i < eds.length; i++) eds[i].parentNode.removeChild(eds[i]);
+    var cimgs = clone.querySelectorAll('img');
+    for (var ci = 0; ci < cimgs.length; ci++) cimgs[ci].removeAttribute('loading');
     var root = document.getElementById('pcrPrintRoot');
     if (!root) {
       root = document.createElement('div');
@@ -3108,17 +3155,21 @@ function fetchAdminJson(path, opts){
       try { window.print(); } catch (e) { pcrMsg('이 환경에서는 인쇄 창을 열 수 없습니다.', false); }
     }
     var imgs = root.querySelectorAll('img');
-    if (!imgs.length) { go(); return; }
-    var left = 0, done = false;
-    function finish() { if (done) return; done = true; go(); }
+    var pending = [];
     for (var j = 0; j < imgs.length; j++) {
-      if (imgs[j].complete) continue;
-      left++;
-      imgs[j].addEventListener('load', function () { left--; if (left <= 0) finish(); });
-      imgs[j].addEventListener('error', function () { left--; if (left <= 0) finish(); });
+      if (!imgs[j].complete) pending.push(imgs[j]);
     }
-    if (left === 0) finish();
-    else setTimeout(finish, 2500);
+    if (!pending.length) { setTimeout(go, 80); return; }
+    var left = pending.length, done = false;
+    function finish() { if (done) return; done = true; go(); }
+    pending.forEach(function (im) {
+      var f = false;
+      function once() { if (f) return; f = true; left--; if (left <= 0) finish(); }
+      im.addEventListener('load', once);
+      im.addEventListener('error', once);
+      try { if (im.decode) im.decode().then(once, once); } catch (e) {}
+    });
+    setTimeout(finish, 5000);
   }
 
   /* ---------------- content library ---------------- */
@@ -3421,14 +3472,14 @@ function fetchAdminJson(path, opts){
 function pcrHarnessFillImages(){
   document.querySelectorAll('#pcrDoc img').forEach(function(im){
     var k = im.getAttribute('src');
-    if (window.__IMG && window.__IMG[k] && im.src.indexOf('data:') !== 0) im.src = window.__IMG[k];
+    if (window.__IMG && window.__IMG[k] && im.src.indexOf('data:') !== 0) im.src = 'data:image/png;base64,' + window.__IMG[k];
   });
 }
 (function(){
   var orig = pcrRenderPreview;
   pcrRenderPreview = function(){ orig.apply(null, arguments); pcrHarnessFillImages(); };
   document.getElementById('adminPanel').hidden = false;
-  document.getElementById('adminGate').hidden = true;
+  var g = document.getElementById('adminGate'); if (g) g.hidden = true;
   admShowTab('pc');
 })();
 </script>
