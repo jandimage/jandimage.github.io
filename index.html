@@ -1,1596 +1,3414 @@
 <!DOCTYPE html>
 <html lang="ko" data-wide>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>나의 시그니처 이미지</title>
-  <style>
-    :root {
-      --bg: #FBF8F3;
-      --bg-soft: #F3ECE2;
-      --card: #FFFEFA;
-      --text: #1C1A18;
-      --text-muted: #706961;
-      --gold: #9E2A6B;
-      --gold-deep: #7B1E53;
-      --gold-soft: #F4E6EE;
-      --line: #E6DDD0;
-      --shadow: 0 14px 36px rgba(28, 26, 24, 0.05);
-      --radius: 14px;
-      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-      --font-serif: 'Hahmlet', 'AppleMyungjo', Georgia, serif;
-      --font-brand: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      min-height: 100dvh;
-      padding-bottom: calc(36px + env(safe-area-inset-bottom));
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 20px 22px calc(24px + env(safe-area-inset-bottom));
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0 18px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 24px;
-    }
-
-    .brand-mark {
-      font-family: var(--font-brand);
-      font-size: 13px;
-      letter-spacing: 0.14em;
-      color: var(--text);
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-mark .divider {
-      color: var(--gold);
-      font-weight: 300;
-    }
-
-    .brand-mark .kr {
-      font-family: var(--font-sans);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .screen {
-      display: none;
-      flex: 1;
-      flex-direction: column;
-      animation: fadeUp 0.28s ease;
-    }
-
-    .screen.active {
-      display: flex;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Start Screen */
-    .start-hero {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 18px 0 28px;
-    }
-
-    .editorial-kicker {
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-deep);
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-
-    .start-title {
-      font-family: var(--font-serif);
-      font-size: clamp(30px, 7.5vw, 38px);
-      font-weight: 500;
-      line-height: 1.28;
-      margin: 0 0 18px;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .start-question {
-      font-family: var(--font-serif);
-      font-size: 19px;
-      color: var(--gold-deep);
-      margin: 0 0 22px;
-      font-weight: 400;
-    }
-
-    .start-desc {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin: 0 0 32px;
-      line-height: 1.75;
-    }
-
-    .editorial-frame {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-top: 2px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 22px 20px;
-      margin-bottom: 34px;
-      box-shadow: var(--shadow);
-    }
-
-    .frame-row {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--line);
-      font-size: 14px;
-    }
-
-    .frame-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .frame-row:first-child {
-      padding-top: 0;
-    }
-
-    .frame-num {
-      font-family: var(--font-brand);
-      color: var(--gold-deep);
-      font-size: 13px;
-      min-width: 24px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      border: 1px solid var(--text);
-      background: var(--text);
-      color: #FBF8F3;
-      font-family: var(--font-sans);
-      font-size: 15.5px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      padding: 16px 22px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-      text-align: center;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.985);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.38;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn-gold {
-      border-color: var(--gold);
-      background: linear-gradient(135deg, #AD3276 0%, #821F56 100%);
-      color: #FFFEFA;
-    }
-
-    .btn-secondary {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      font-weight: 500;
-      padding: 14px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-secondary:active {
-      background: var(--bg-soft);
-    }
-
-    /* Survey Screen */
-    .progress-wrap {
-      margin-bottom: 24px;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 10px;
-    }
-
-    .section-tag {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--gold-deep);
-      letter-spacing: 0.04em;
-    }
-
-    .step-count {
-      font-family: var(--font-brand);
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 3px;
-      background: var(--line);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--gold);
-      width: 10%;
-      transition: width 0.25s ease;
-    }
-
-    .q-title {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-weight: 500;
-      line-height: 1.42;
-      margin: 0 0 8px;
-      letter-spacing: -0.015em;
-    }
-
-    .q-hint {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      margin: 0 0 22px;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 15px 16px;
-      font-family: var(--font-sans);
-      font-size: 15px;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .option-btn.selected {
-      border-color: var(--gold);
-      background: #FAF1F6;
-      box-shadow: inset 0 0 0 1px var(--gold);
-    }
-
-    .option-check {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 1.5px solid #CFC5B6;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      color: transparent;
-      transition: all 0.15s ease;
-    }
-
-    .option-btn.selected .option-check {
-      border-color: var(--gold);
-      background: var(--gold);
-      color: #FFFDF9;
-    }
-
-    .custom-input-wrap {
-      margin-top: 4px;
-      margin-bottom: 16px;
-      display: none;
-    }
-
-    .custom-input-wrap.visible {
-      display: block;
-    }
-
-    .text-input {
-      width: 100%;
-      border: 1px solid var(--line);
-      background: var(--card);
-      border-radius: 12px;
-      padding: 13px 14px;
-      font-family: var(--font-sans);
-      font-size: 14.5px;
-      color: var(--text);
-      outline: none;
-    }
-
-    .text-input:focus {
-      border-color: var(--gold);
-    }
-
-    .subblock-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      margin: 18px 0 10px;
-    }
-
-    .chip-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .chip-btn {
-      border: 1px solid var(--line);
-      background: var(--card);
-      border-radius: 999px;
-      padding: 10px 15px;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .chip-btn.selected {
-      border-color: var(--gold);
-      background: #FAF1F6;
-      color: var(--gold-deep);
-      font-weight: 600;
-    }
-
-    .survey-nav {
-      margin-top: auto;
-      padding-top: 22px;
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 10px;
-    }
-
-    .limit-toast {
-      font-size: 12.5px;
-      color: var(--gold-deep);
-      min-height: 18px;
-      margin-bottom: 8px;
-    }
-
-    /* Result Screen */
-    .result-hero {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-top: 2px solid var(--gold);
-      border-radius: 18px;
-      padding: 28px 22px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-
-    .result-hero::before {
-      content: "";
-      display: block;
-      width: 28px;
-      height: 1px;
-      background: var(--gold);
-      margin-bottom: 14px;
-    }
-
-    .result-label {
-      font-size: 11.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold-deep);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .signature-sentence {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      line-height: 1.48;
-      margin: 0 0 10px;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .result-scene-note {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-
-    .section-heading {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 500;
-      margin: 0 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-heading .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      display: inline-block;
-    }
-
-    .keywords-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .keyword-item {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 13px 15px;
-    }
-
-    .keyword-word {
-      font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--gold-deep);
-      margin-bottom: 3px;
-    }
-
-    .keyword-source {
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-
-    .balance-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .balance-box {
-      padding: 14px 15px;
-      border-radius: 12px;
-      background: var(--bg);
-      border-left: 3px solid var(--gold);
-    }
-
-    .balance-tag {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--gold-deep);
-      margin-bottom: 4px;
-    }
-
-    .balance-text {
-      font-size: 14.5px;
-      color: var(--text);
-      margin: 0;
-      line-height: 1.6;
-    }
-
-    .directing-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .directing-row {
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .directing-row:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .directing-cat {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--gold-deep);
-      margin-bottom: 4px;
-    }
-
-    .directing-body {
-      font-size: 14.5px;
-      color: var(--text);
-      margin: 0;
-      line-height: 1.62;
-    }
-
-    .script-box {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 15px;
-      margin-bottom: 10px;
-    }
-
-    .script-box:last-child {
-      margin-bottom: 0;
-    }
-
-    .script-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .script-text {
-      font-size: 14.5px;
-      color: var(--text);
-      margin: 0;
-      line-height: 1.68;
-    }
-
-    .result-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
-      margin-bottom: 18px;
-    }
-
-    .action-row {
-      display: grid;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J &amp; IMAGE — Signature Image Consulting</title>
+<style>
+
+  :root {
+    --bg: #FFFFFF;
+    --bg-sub: #F7F7F7;
+    --img-bg: #F0F0F2;
+    --taupe: #62686C;
+    --champagne: #62686C;
+    --cocoa: #303437;
+    --btn: #303437;
+    --btn-text: #FFFFFF;
+    --text: #303437;
+    --body: #62686C;
+    --warm-charcoal: #47413B;
+    --line: #DADCDD;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 400;
+    font-size: 15.5px;
+    line-height: 1.7;
+    letter-spacing: -0.02em;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 22px calc(64px + env(safe-area-inset-bottom));
+  }
+
+  /* Brand Header */
+  .brand-header {
+    text-align: center;
+    padding: 16px 0 44px;
+    border-bottom: 1px solid var(--text);
+  }
+
+  .brand-name {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-weight: 500;
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    color: var(--text);
+    margin: 0 0 10px;
+  }
+
+  .brand-sub {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--body);
+    margin: 0 0 4px;
+  }
+
+  .brand-loc {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--body);
+    margin: 0;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 52px 0 56px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-menu-grid {
+    max-width: 600px;
+    margin: 0 auto 42px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .hero-menu-item {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .hero-menu-thumb {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 0;
+    background: var(--img-bg);
+    margin-bottom: 14px;
+  }
+
+  .hero-menu-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+    border-radius: 0;
+    transition: transform 0.45s ease;
+  }
+
+  .hero-menu-item:hover .hero-menu-thumb img {
+    transform: scale(1.02);
+  }
+
+  .hero-menu-en {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(8.5px, 2.5vw, 11.5px);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: var(--body);
+    margin: 0 0 4px;
+    text-transform: uppercase;
+  }
+
+  .hero-menu-ko {
+    font-family: 'Noto Sans KR', 'Pretendard', sans-serif;
+    font-weight: 500;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 0 0 4px;
+  }
+
+  .hero-menu-tag {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    color: var(--body);
+    margin: 0;
+  }
+
+  .program-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  @media (min-width: 680px) {
+    .program-split {
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 24px;
     }
+  }
 
-    .booking-config {
-      border-top: 1px solid var(--line);
-      padding-top: 16px;
-      margin-top: 8px;
+  .program-box {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 4px 26px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .program-box-en {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans KR', 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--champagne);
+    margin: 0 0 6px;
+    text-transform: uppercase;
+  }
+
+  .program-box-ko {
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--text);
+    margin: 0 0 14px;
+  }
+
+  .program-box-desc {
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 2;
+    letter-spacing: -0.02em;
+    color: var(--warm-charcoal);
+    margin: 0 0 24px;
+    flex: 1 1 auto;
+  }
+
+  .program-link {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--text);
+    padding-bottom: 2px;
+  }
+
+  .gender-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .gender-tab {
+    padding: 13px 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--body);
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border-radius: 0;
+    text-align: center;
+    transition: all 0.2s ease;
+  }
+
+  .gender-tab.active {
+    background: var(--btn);
+    border-color: var(--btn);
+    color: var(--bg);
+  }
+
+  .hero-en {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    margin: 0 0 16px;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Sans KR', 'Pretendard', sans-serif;
+    font-weight: 600;
+    font-size: 25px;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 0 0 24px;
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    margin: 0 auto;
+    font-size: 15.5px;
+    line-height: 1.8;
+    color: var(--body);
+  }
+
+  .hero-trust {
+    max-width: 520px;
+    margin: 0 auto 16px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  .hero-em {
+    font-family: 'Noto Sans KR', 'Pretendard', sans-serif;
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.65;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 28px auto 0;
+  }
+
+  .hero-cta-line {
+    max-width: 520px;
+    margin: 24px auto 0;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  /* Section Headings */
+  .section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-en {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--body);
+    margin: 0 0 8px;
+    text-transform: uppercase;
+  }
+
+  .section-ko {
+    font-family: 'Noto Sans KR', 'Pretendard', sans-serif;
+    font-weight: 500;
+    font-size: 23.5px;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 0 0 28px;
+  }
+
+  .section-lead {
+    font-size: 15px;
+    color: var(--taupe);
+    margin: -18px 0 28px;
+  }
+
+  /* 01 Services */
+  .services-grid {
+    --sv-bg: #FAF6EF;
+    --sv-ink: #2B2723;
+    --sv-body: #4A433B;
+    --sv-muted: #6B6053;
+    --sv-line: #E3DAC9;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  @media (min-width: 680px) {
+    .services-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
     }
+  }
 
-    .booking-toggle {
-      background: none;
-      border: none;
-      padding: 4px 0;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      color: var(--text-muted);
-      text-decoration: underline;
-      cursor: pointer;
+  @media (max-width: 679px) {
+    .service-card {
+      padding: 30px 18px 24px;
     }
+  }
 
-    .booking-panel {
+  .service-card {
+    background: var(--sv-bg);
+    border: 1px solid var(--sv-line);
+    border-radius: 0;
+    padding: 36px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    color: var(--sv-body);
+    word-break: keep-all;
+  }
+
+  .service-body {
+    flex: 1 1 auto;
+  }
+
+  .service-action {
+    margin-top: 22px;
+  }
+
+  .service-en {
+    font-family: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(13px, 3.6vw, 15px);
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    color: var(--sv-muted);
+    margin: 0 0 10px;
+    white-space: nowrap;
+  }
+
+  .service-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+    padding-bottom: 16px;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--sv-line);
+  }
+
+  .service-title {
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: clamp(15.5px, 4.5vw, 17.5px);
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    color: var(--sv-ink);
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .service-price {
+    font-family: 'Bodoni Moda', Georgia, 'Noto Sans KR', serif;
+    font-weight: 400;
+    font-size: 17px;
+    letter-spacing: 0.01em;
+    color: var(--sv-ink);
+    margin: 0 0 0 auto;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .service-desc {
+    font-size: clamp(12.2px, 3.2vw, 13.2px);
+    line-height: 1.9;
+    letter-spacing: -0.02em;
+    color: var(--sv-body);
+    margin: 0 0 16px;
+  }
+
+  @media (max-width: 340px) {
+    .service-desc br {
       display: none;
-      margin-top: 12px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
     }
+  }
 
-    .booking-panel.open {
-      display: block;
-    }
+  .service-desc p {
+    margin: 0;
+  }
 
-    .booking-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
+  .service-desc p + p {
+    margin-top: 6px;
+  }
 
-    .booking-row .btn-secondary {
-      padding: 10px 14px;
-      border-radius: 12px;
-      flex-shrink: 0;
-      font-size: 13.5px;
-    }
+  .service-list {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+  }
 
-    .toast-bar {
-      position: fixed;
-      left: 50%;
-      bottom: calc(22px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(20px);
-      background: var(--text);
-      color: #FAF6F0;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 20;
-      white-space: nowrap;
-    }
+  .service-list li {
+    position: relative;
+    padding: 0 0 0 14px;
+    font-size: 13.5px;
+    line-height: 2;
+    letter-spacing: -0.01em;
+    color: var(--sv-body);
+  }
 
-    .toast-bar.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+  .service-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.05em;
+    width: 6px;
+    height: 1px;
+    background: var(--sv-muted);
+  }
+
+  .service-meta {
+    font-size: 13.5px;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+    color: var(--sv-ink);
+    padding-top: 16px;
+    margin: 4px 0 0;
+    border-top: 1px solid var(--sv-line);
+  }
+
+  .price-rows {
+    margin: 0 0 16px;
+    border-top: 1px solid var(--sv-line);
+  }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--sv-line);
+  }
+
+  .price-name {
+    font-family: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(13px, 3.8vw, 14.5px);
+    color: var(--sv-ink);
+    letter-spacing: 0.02em;
+    display: block;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+
+  .price-sub {
+    display: block;
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 12.5px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    color: var(--sv-body);
+    margin-top: 3px;
+  }
+
+  .price-note {
+    font-size: 13px;
+    line-height: 1.8;
+    letter-spacing: -0.01em;
+    color: var(--sv-muted);
+    margin: 0 0 22px;
+  }
+
+  .btn-note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--sv-muted);
+    text-align: center;
+    margin: 10px 0 0;
+  }
+
+  .btn-note--blank {
+    visibility: hidden;
+  }
+
+  .booking-intro {
+    border-top: 1px solid var(--sv-line);
+    padding: 22px 0 22px;
+    margin: 0;
+    text-align: center;
+  }
+
+  .booking-intro-en {
+    font-family: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    color: var(--sv-ink);
+    margin: 0 0 8px;
+  }
+
+  .booking-intro-ko {
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: 14.5px;
+    letter-spacing: -0.01em;
+    color: var(--sv-ink);
+    margin: 0 0 10px;
+  }
+
+  .booking-intro-sub {
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--sv-body);
+    margin: 0;
+  }
+
+  .price-val {
+    font-family: 'Bodoni Moda', Georgia, 'Noto Sans KR', serif;
+    font-weight: 400;
+    font-size: 17.5px;
+    letter-spacing: 0.01em;
+    color: var(--sv-ink);
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Unified Button */
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 54px;
+    background: var(--btn);
+    color: var(--bg);
+    border: 1px solid var(--btn);
+    border-radius: 0;
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: 14.5px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .btn:hover { opacity: 0.9; }
+  .btn:active { opacity: 0.82; }
+
+  /* 02 Photo Guidelines */
+  .photo-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 0 auto 16px;
+  }
+
+  .photo-pair img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+    background: var(--img-bg);
+    border-radius: 0;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 620px) {
+    .photo-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
-  </style>
+  }
+
+  .photo-card {
+    background: var(--img-bg);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    padding: 28px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .photo-card svg {
+    width: 44px;
+    height: 44px;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .photo-num {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans KR', 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--champagne);
+    margin-bottom: 4px;
+  }
+
+  .photo-title {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans KR', 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .photo-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--body);
+    margin: 0;
+    word-break: keep-all;
+  }
+
+  /* 03 Consulting Process */
+  .process-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .process-item {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 16px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+
+  .step-code {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans KR', 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--champagne);
+  }
+
+  .step-en {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans KR', 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin: 0 0 4px;
+  }
+
+  .step-ko {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--text);
+    margin: 0 0 6px;
+  }
+
+  .step-detail {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--body);
+    margin: 0;
+  }
+
+  /* 04 Private Application */
+  .form-wrap {
+    max-width: 600px;
+  }
+
+  .field {
+    margin-bottom: 24px;
+  }
+
+  .field label {
+    display: block;
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .field label span {
+    font-family: 'Bodoni Moda', 'Hahmlet', serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--body);
+    margin-left: 6px;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    min-height: 48px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    padding: 12px 14px;
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--btn);
+  }
+
+  .field input[readonly] {
+    background: var(--img-bg);
+    color: var(--text);
+  }
+
+  /* Consent & Policy */
+  .consent-box {
+    margin: 8px 0 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .consent-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .consent-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .consent-check input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--btn);
+    cursor: pointer;
+  }
+
+  .policy-toggle {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--taupe);
+    padding: 0 0 2px;
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 13px;
+    color: var(--body);
+    cursor: pointer;
+  }
+
+  .policy-panel {
+    display: none;
+    margin-top: 14px;
+    padding: 18px;
+    background: var(--img-bg);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--body);
+  }
+
+  .policy-panel.open {
+    display: block;
+  }
+
+  .policy-panel p {
+    margin: 0 0 8px;
+  }
+
+  .policy-panel p:last-child {
+    margin-bottom: 0;
+  }
+
+  .done-box {
+    display: none;
+    padding: 32px 24px;
+    background: var(--img-bg);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    text-align: center;
+  }
+
+  .done-box.show {
+    display: block;
+  }
+
+  .done-box h3 {
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--text);
+    margin: 0 0 12px;
+  }
+
+  .done-box p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--body);
+    margin: 0 0 24px;
+  }
+
+  .done-actions {
+    display: grid;
+    gap: 12px;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .btn-outline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* Footer */
+  .brand-footer {
+    padding: 52px 0 12px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: 0.26em;
+    color: var(--text);
+    margin: 0 0 6px;
+  }
+
+  .footer-role {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans KR', 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--champagne);
+    margin: 0 0 22px;
+  }
+
+  .footer-motto-en {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans KR', 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    color: var(--text);
+    margin: 0 0 6px;
+  }
+
+  .footer-motto-ko {
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--body);
+    margin: 0 0 24px;
+  }
+
+  .footer-director {
+    font-size: 14px;
+    color: var(--text);
+    margin: 0 0 4px;
+  }
+
+  .footer-loc {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans KR', 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--body);
+    margin: 0 0 24px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+
+  .footer-links a {
+    color: var(--body);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+
+  .footer-links a:hover {
+    color: var(--text);
+    border-bottom-color: var(--taupe);
+  }
+
+  /* ============================================================
+     ONLINE CONSULTING APPLICATION
+     ============================================================ */
+  #application {
+    --ap-bg: #FBF8F2;
+    --ap-ink: #2B2723;
+    --ap-body: #4A433B;
+    --ap-muted: #6B6053;
+    --ap-taupe: #A8947C;
+    --ap-line: #DDD3C2;
+    --ap-soft: #F3EEE2;
+  }
+
+  #application [hidden],
+  .admin-overlay[hidden] { display: none !important; }
+
+  .app-discover {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .app-lead {
+    margin: 0 0 30px;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--body);
+    word-break: keep-all;
+  }
+
+  .app-intro-text {
+    font-size: 14px;
+    line-height: 1.85;
+    letter-spacing: -0.01em;
+    color: var(--ap-body);
+    margin: 0 0 22px;
+    word-break: keep-all;
+  }
+
+  .up-intro {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ap-body);
+    margin: 0 0 14px;
+    word-break: keep-all;
+  }
+
+  .up-privacy-note {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ap-muted);
+    margin: 4px 0 0;
+  }
+
+  .app-shell {
+    background: var(--ap-bg);
+    border: 1px solid var(--ap-line);
+  }
+
+  .app-progress {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--ap-bg);
+    padding: 16px 22px 14px;
+    border-bottom: 1px solid var(--ap-line);
+  }
+
+  .app-progress-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .app-progress-part {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 13.5px;
+    letter-spacing: 0.08em;
+    color: var(--ap-ink);
+  }
+
+  .app-progress-count {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 13.5px;
+    letter-spacing: 0.08em;
+    color: var(--ap-taupe);
+    white-space: nowrap;
+  }
+
+  .app-progress-track {
+    height: 2px;
+    background: #E9E2D5;
+  }
+
+  .app-progress-fill {
+    height: 2px;
+    width: 12.5%;
+    background: var(--ap-ink);
+    transition: width 0.35s ease;
+  }
+
+  .app-step {
+    display: none;
+    padding: 30px 22px 6px;
+  }
+
+  .app-step.is-active { display: block; }
+
+  .app-part-en {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ap-taupe);
+    margin: 0 0 6px;
+  }
+
+  .app-part-ko {
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-weight: 500;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+    color: var(--ap-ink);
+    margin: 0 0 24px;
+  }
+
+  /* fields */
+  .fld { margin: 0 0 22px; }
+
+  .fld-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: var(--ap-ink);
+    margin: 0 0 8px;
+  }
+
+  .f-req, .f-opt {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    padding: 2px 6px;
+    margin-left: 6px;
+  }
+
+  .f-req { color: var(--ap-ink); border: 1px solid var(--ap-ink); }
+  .f-opt { color: var(--ap-muted); border: 1px solid var(--ap-line); }
+
+  .f-note {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ap-muted);
+    margin-left: 6px;
+  }
+
+  .f-input, .f-textarea, .f-select {
+    width: 100%;
+    min-height: 48px;
+    background: #FFFFFF;
+    border: 1px solid var(--ap-line);
+    border-radius: 0;
+    padding: 12px 14px;
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ap-ink);
+    outline: none;
+    transition: border-color 0.2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .f-input::placeholder, .f-textarea::placeholder { color: #9A9186; }
+
+  .f-input:focus, .f-textarea:focus, .f-select:focus { border-color: var(--ap-ink); }
+
+  .f-input.is-invalid, .f-textarea.is-invalid { border-color: #B4553E; }
+
+  .f-textarea { min-height: 132px; resize: vertical; }
+
+  .fld-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .fld-row .fld { margin-bottom: 22px; }
+
+  /* question blocks */
+  .q-block {
+    border: 0;
+    padding: 0;
+    margin: 0 0 30px;
+    min-width: 0;
+  }
+
+  .q-title {
+    display: block;
+    padding: 0;
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    color: var(--ap-ink);
+    margin: 0 0 4px;
+  }
+
+  .q-help {
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--ap-muted);
+    margin: 0 0 10px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .chip span {
+    display: block;
+    border: 1px solid var(--ap-line);
+    background: #FFFFFF;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--ap-body);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .chip input:checked + span {
+    background: var(--ap-ink);
+    border-color: var(--ap-ink);
+    color: #FFFFFF;
+  }
+
+  .other-wrap { margin-top: 10px; }
+
+  /* photo upload */
+  .up-card {
+    background: #FFFFFF;
+    border: 1px solid var(--ap-line);
+    padding: 22px 18px 20px;
+    margin: 0 0 18px;
+  }
+
+  .up-eyebrow {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ap-taupe);
+    margin: 0 0 5px;
+  }
+
+  .up-title {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ap-ink);
+    margin: 0 0 10px;
+  }
+
+  .up-guide {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+  }
+
+  .up-guide li {
+    position: relative;
+    padding: 0 0 0 12px;
+    font-size: 13px;
+    line-height: 1.8;
+    letter-spacing: -0.01em;
+    color: var(--ap-body);
+  }
+
+  .up-guide li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.95em;
+    width: 4px;
+    height: 1px;
+    background: var(--ap-taupe);
+  }
+
+  .up-zone {
+    border: 1px dashed var(--ap-taupe);
+    background: var(--ap-bg);
+    padding: 16px 12px 14px;
+    text-align: center;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .up-zone.dragover {
+    background: #F0E8D8;
+    border-style: solid;
+    border-color: var(--ap-ink);
+  }
+
+  .up-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .ubtn {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--ap-ink);
+    color: var(--ap-ink);
+    padding: 9px 14px;
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .ubtn:hover { background: var(--ap-ink); color: #FFFFFF; }
+
+  .up-note {
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--ap-muted);
+    margin: 10px 0 0;
+  }
+
+  .up-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    margin: 0 auto 10px;
+    background: #EEE9E0;
+  }
+
+  .up-name {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ap-body);
+    margin: 0 0 8px;
+    word-break: break-all;
+  }
+
+  .up-bar {
+    height: 2px;
+    background: #E9E2D5;
+    margin: 0 0 6px;
+  }
+
+  .up-bar-fill {
+    height: 2px;
+    width: 0%;
+    background: var(--ap-ink);
+    transition: width 0.15s linear;
+  }
+
+  .up-status {
+    font-size: 12px;
+    color: var(--ap-muted);
+    margin: 0;
+  }
+
+  .up-err {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #8B3D2A;
+    margin: 10px 0 0;
+  }
+
+  /* consent */
+  .consent-list { border-top: 1px solid var(--ap-line); margin: 0 0 16px; }
+
+  .c-item {
+    border-bottom: 1px solid var(--ap-line);
+    padding: 14px 0;
+  }
+
+  .c-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .c-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 1 auto;
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    color: var(--ap-ink);
+    cursor: pointer;
+  }
+
+  .c-check input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex: 0 0 auto;
+    accent-color: var(--ap-ink);
+  }
+
+  .c-toggle {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--ap-taupe);
+    padding: 0 0 2px;
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 12px;
+    color: var(--ap-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .c-panel {
+    display: none;
+    margin-top: 12px;
+    padding: 16px 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--ap-line);
+    font-size: 12.5px;
+    line-height: 1.85;
+    letter-spacing: -0.01em;
+    color: var(--ap-body);
+    word-break: keep-all;
+  }
+
+  .c-panel.open { display: block; }
+
+  .c-panel strong { display: block; color: var(--ap-ink); font-weight: 500; margin: 12px 0 4px; }
+  .c-panel strong:first-child { margin-top: 0; }
+  .c-panel ul { margin: 0 0 8px; padding-left: 16px; }
+  .c-panel p { margin: 0 0 8px; }
+  .c-panel p:last-child { margin-bottom: 0; }
+
+  .consent-note {
+    font-size: 13px;
+    line-height: 1.85;
+    letter-spacing: -0.01em;
+    color: var(--ap-body);
+    margin: 4px 0 0;
+    word-break: keep-all;
+  }
+
+  /* consulting guidelines block */
+  .cg-block {
+    margin: 28px 0 4px;
+    padding: 26px 20px 22px;
+    background: var(--ap-bg);
+    border-top: 1px solid var(--ap-taupe);
+    border-bottom: 1px solid var(--ap-taupe);
+  }
+
+  .cg-eyebrow {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--ap-taupe);
+    margin: 0 0 6px;
+  }
+
+  .cg-title {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ap-ink);
+    margin: 0 0 16px;
+  }
+
+  .cg-text p {
+    font-size: 13.5px;
+    line-height: 1.9;
+    letter-spacing: -0.01em;
+    color: var(--ap-body);
+    margin: 0 0 10px;
+    word-break: keep-all;
+  }
+
+  .cg-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ap-line);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ap-ink);
+    cursor: pointer;
+  }
+
+  .cg-check input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex: 0 0 auto;
+    accent-color: var(--ap-ink);
+  }
+
+  .cg-private {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ap-line);
+    text-align: center;
+  }
+
+  .cg-private-en {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 0.03em;
+    color: var(--ap-ink);
+    margin: 0 0 6px;
+  }
+
+  .cg-private-ko {
+    font-size: 13.5px;
+    letter-spacing: -0.01em;
+    color: var(--ap-body);
+    margin: 0 0 14px;
+  }
+
+  .cg-private a {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    color: var(--ap-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ap-ink);
+    padding-bottom: 3px;
+  }
+
+  /* payment */
+  .pay-box {
+    border-top: 1px solid var(--ap-line);
+    border-bottom: 1px solid var(--ap-line);
+    padding: 20px 0;
+    margin: 0 0 20px;
+  }
+
+  .pay-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .pay-name {
+    font-size: 15.5px;
+    letter-spacing: -0.01em;
+    color: var(--ap-ink);
+    margin: 0;
+  }
+
+  .pay-amount {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 24px;
+    letter-spacing: 0.01em;
+    color: var(--ap-ink);
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .pay-note {
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--ap-muted);
+    margin: 12px 0 0;
+  }
+
+  #application .btn {
+    background: var(--ap-ink);
+    border-color: var(--ap-ink);
+  }
+
+  .app-error {
+    margin: 0 22px 4px;
+    padding: 12px 14px;
+    border: 1px solid #C79D8E;
+    background: #FBF1EC;
+    color: #7A3E2E;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .app-nav {
+    display: flex;
+    gap: 10px;
+    padding: 14px 22px 22px;
+  }
+
+  .app-nav button { flex: 1 1 0; }
+
+  .app-nav .btn-outline { height: 54px; }
+
+  /* completion */
+  .app-complete {
+    padding: 48px 22px 44px;
+    text-align: center;
+  }
+
+  .ac-en {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 24px;
+    letter-spacing: 0.01em;
+    color: var(--ap-ink);
+    margin: 0 0 14px;
+  }
+
+  .ac-ko {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ap-ink);
+    margin: 0 0 22px;
+  }
+
+  .ac-done {
+    font-size: 15px;
+    color: var(--ap-ink);
+    margin: 0 0 10px;
+  }
+
+  .ac-desc {
+    max-width: 460px;
+    margin: 0 auto 26px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    letter-spacing: -0.01em;
+    color: var(--ap-body);
+    word-break: keep-all;
+  }
+
+  .ac-brand {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    line-height: 1.8;
+    color: var(--ap-ink);
+    margin: 0 0 10px;
+  }
+
+  .ac-no {
+    font-size: 12px;
+    color: var(--ap-muted);
+    margin: 0;
+  }
+
+  /* ============================================================
+     ADMIN
+     ============================================================ */
+  .admin-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(28, 24, 20, 0.55);
+    padding: 18px 12px 70px;
+  }
+
+  .admin-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #FBF8F2;
+    border: 1px solid #DDD3C2;
+    padding: 22px 18px 30px;
+  }
+
+  .admin-gate {
+    max-width: 380px;
+    margin: 14vh auto 0;
+    background: #FBF8F2;
+    border: 1px solid #DDD3C2;
+    padding: 32px 22px 26px;
+    text-align: center;
+  }
+
+  .admin-eyebrow {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: #A8947C;
+    margin: 0 0 6px;
+  }
+
+  .admin-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #DDD3C2;
+  }
+
+  .admin-head h2 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #2B2723;
+    margin: 0;
+  }
+
+  .adm-x {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid #2B2723;
+    color: #2B2723;
+    font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 12.5px;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+
+  .adm-summary {
+    font-size: 13px;
+    color: #6B6053;
+    margin: 0 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+
+  .adm-list { display: grid; gap: 8px; margin-bottom: 18px; }
+
+  .adm-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 3px 10px;
+    align-items: baseline;
+    width: 100%;
+    text-align: left;
+    background: #FFFFFF;
+    border: 1px solid #DDD3C2;
+    padding: 13px 14px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .adm-no { font-family: 'Bodoni Moda', Georgia, serif; font-size: 12px; letter-spacing: 0.04em; color: #A8947C; }
+  .adm-name { font-size: 15px; color: #2B2723; font-weight: 500; }
+  .adm-time { font-size: 12px; color: #6B6053; text-align: right; }
+  .adm-tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .adm-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 6px;
+    border: 1px solid #DDD3C2;
+    color: #4A433B;
+  }
+  .adm-badge.paid { border-color: #2B2723; color: #2B2723; }
+  .adm-badge.due { border-color: #A8947C; color: #8A6F50; }
+
+  .adm-empty { font-size: 13px; color: #6B6053; padding: 20px 0; text-align: center; }
+
+  .adm-detail { background: #FFFFFF; border: 1px solid #DDD3C2; padding: 18px 16px 20px; }
+  .adm-d-title { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; color: #2B2723; margin: 0 0 4px; }
+  .adm-d-sub { font-size: 12.5px; color: #6B6053; margin: 0 0 14px; }
+  .adm-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
+  .adm-select {
+    font-family: inherit; font-size: 13px; padding: 8px 10px;
+    border: 1px solid #DDD3C2; background: #FFFFFF; color: #2B2723;
+  }
+
+  .adm-block { border-top: 1px solid #DDD3C2; padding: 16px 0 4px; }
+  .adm-block h4 { font-size: 14px; font-weight: 500; color: #2B2723; margin: 0 0 10px; letter-spacing: -0.01em; }
+
+  .adm-kv { display: grid; grid-template-columns: 124px 1fr; gap: 6px 12px; margin: 0 0 6px; font-size: 13px; line-height: 1.7; }
+  .adm-kv dt { color: #6B6053; }
+  .adm-kv dd { color: #2B2723; margin: 0; word-break: keep-all; }
+
+  .adm-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 4px 0 8px; }
+  .adm-photo { background: #F4EFE5; border: 1px solid #DDD3C2; padding: 6px; text-align: center; font-size: 11px; color: #6B6053; }
+  .adm-photo img { display: block; width: 100%; height: auto; max-height: 180px; object-fit: contain; margin-bottom: 4px; }
+
+  .adm-log { list-style: none; padding: 0; margin: 6px 0 0; font-size: 12.5px; color: #4A433B; line-height: 1.7; }
+  .adm-log li { border-top: 1px solid #EDE7DA; padding: 5px 0; }
+
+  .adm-note { font-size: 12px; color: #6B6053; margin: 6px 0 0; }
+
+  .adm-danger {
+    border-color: #B4553E;
+    color: #8B3D2A;
+  }
+  .adm-danger:hover { background: #B4553E; color: #fff; }
+
+  .admin-gate input {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid #DDD3C2;
+    background: #FFFFFF;
+    padding: 12px 14px;
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    text-align: center;
+    color: #2B2723;
+    outline: none;
+    margin: 12px 0;
+  }
+
+  .admin-gate .btn { width: 100%; }
+
+  .admin-gate-msg { font-size: 12.5px; color: #8B3D2A; min-height: 18px; margin: 8px 0 0; }
+
+  /* 공개 홈페이지에는 신청서 백엔드가 없어, 신청은 피클 앱으로 보낸다 */
+  #application,
+  #adminLink {
+    display: none !important;
+  }
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand-mark">
-        <span>J&amp;Image</span>
-        <span class="divider">|</span>
-        <span class="kr">제이앤이미지</span>
+<div class="wrap">
+  <header class="brand-header">
+    <p class="brand-name">J &amp; IMAGE</p>
+    <p class="brand-sub">SIGNATURE IMAGE CONSULTING</p>
+    <p class="brand-loc">CHUNGDAM · SEOUL</p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-menu-grid">
+      <a class="hero-menu-item" href="pickle://mini-app?id=efaed2a7-a82d-4d72-ab5b-6fd0f8087f48" onclick="selectProgram('여성')">
+        <div class="hero-menu-thumb">
+          <img src="hero-f.jpg" alt="WOMEN'S IMAGE CONSULTING 여성 이미지컨설팅">
+        </div>
+        <p class="hero-menu-en">WOMEN&apos;S IMAGE CONSULTING</p>
+        <p class="hero-menu-ko">여성 이미지컨설팅</p>
+        <p class="hero-menu-tag">Elegance &amp; Individuality</p>
+      </a>
+      <a class="hero-menu-item" href="pickle://mini-app?id=efaed2a7-a82d-4d72-ab5b-6fd0f8087f48" onclick="selectProgram('남성')">
+        <div class="hero-menu-thumb">
+          <img src="hero-m.jpg" alt="MEN'S IMAGE CONSULTING 남성 이미지컨설팅">
+        </div>
+        <p class="hero-menu-en">MEN&apos;S IMAGE CONSULTING</p>
+        <p class="hero-menu-ko">남성 이미지컨설팅</p>
+        <p class="hero-menu-tag">Confidence &amp; Presence</p>
+      </a>
+    </div>
+    <p class="hero-en">The Art of Being You</p>
+    <h1>당신의 가치를 가장 당신다운 이미지로<br>유행을 넘어, 나만의 품격으로</h1>
+    <p class="hero-trust">오래 기억되는 사람에게는 자신만의 이미지가 있습니다<br>퍼스널컬러, 골격, 스타일, 퍼스널 이미지 브랜딩까지</p>
+    <p class="hero-desc">
+      개인의 타고난 특성과 미적 취향, 라이프스타일에 대한 깊이 있는 분석과<br>
+      정교한 이미지 디렉팅을 통해 당신의 아름다움과 스타일의 기준을 제시합니다
+    </p>
+    <p class="hero-em">단순한 스타일의 변화를 넘어<br>당신의 가치를 높이는 시그니처 이미지</p>
+    <p class="hero-cta-line">청담동 제이앤이미지의<br>프라이빗 이미지 컨설팅과 개인 맞춤형 온라인 리포트를 경험하세요</p>
+  </section>
+
+  <section class="section" id="services">
+    <p class="section-en">01 — OUR SERVICES</p>
+    <h2 class="section-ko">시그니처 컨설팅</h2>
+
+    <div class="program-split">
+      <div class="program-box">
+        <p class="program-box-en">01 · WOMEN&apos;S IMAGE CONSULTING</p>
+        <h3 class="program-box-ko">여성 이미지컨설팅</h3>
+        <p class="program-box-desc">퍼스널컬러, 페이스, 골격·체형에 대한 정교한 분석을 바탕으로<br>메이크업, 헤어스타일, 패션 실루엣의 조화를 이끌어<br>개인의 고유한 매력과 미적 취향을 세련되게 표현하며,<br>우아함과 세련미가 돋보이는 여성 이미지를 설계합니다</p>
+        <a class="program-link" href="pickle://mini-app?id=efaed2a7-a82d-4d72-ab5b-6fd0f8087f48" onclick="selectProgram('여성')">여성 이미지컨설팅 신청하기 →</a>
       </div>
-      <span class="step-count" id="topBadge">SIGNATURE</span>
-    </header>
+      <div class="program-box">
+        <p class="program-box-en">02 · MEN&apos;S IMAGE CONSULTING</p>
+        <h3 class="program-box-ko">남성 이미지컨설팅</h3>
+        <p class="program-box-desc">퍼스널컬러, 페이스, 골격·체형에 대한 정교한 분석을 바탕으로<br>헤어스타일, 패션 실루엣, TPO에 따른 스타일을 제안하여<br>개인의 고유한 매력과 사회적 역할을 세련되게 표현하며,<br>신뢰감과 세련미가 돋보이는 남성 이미지를 설계합니다</p>
+        <a class="program-link" href="pickle://mini-app?id=efaed2a7-a82d-4d72-ab5b-6fd0f8087f48" onclick="selectProgram('남성')">남성 이미지컨설팅 신청하기 →</a>
+      </div>
+    </div>
 
-    <!-- 1. 시작 화면 -->
-    <section class="screen active" id="screenStart">
-      <div class="start-hero">
-        <div class="editorial-kicker">Personal Image Branding</div>
-        <h1 class="start-title">나의 시그니처 이미지</h1>
-        <p class="start-question">“어떤 사람으로 기억되고 싶으세요?”</p>
-        <p class="start-desc">
-          내가 중요하게 여기는 가치와 강점, 남기고 싶은 인상을 정리해
-          옷차림과 헤어·메이크업, 말과 태도, 자기소개까지 하나의 결로 맞춰 드립니다.
-        </p>
-
-        <div class="editorial-frame">
-          <div class="frame-row">
-            <span class="frame-num">01</span>
-            <span>가치관과 강점, 원하는 인상 정리 (10문항)</span>
+    <div class="services-grid">
+      <article class="service-card">
+        <div class="service-body">
+          <p class="service-en">ONLINE SIGNATURE REPORT</p>
+          <div class="service-head">
+            <h3 class="service-title">온라인 시그니처 이미지 리포트</h3>
+            <p class="service-price">₩99,000</p>
           </div>
-          <div class="frame-row">
-            <span class="frame-num">02</span>
-            <span>가장 중요한 장면에 맞춘 이미지 디렉팅</span>
+          <p class="service-desc">개인의 고유한 매력과 미적 취향을 깊이 있게 분석하여<br>자신만의 이미지 정체성과 스타일의 기준을 제시하는<br>프라이빗 이미지 리포트</p>
+          <ul class="service-list">
+            <li>사전 설문 및 퍼스널 이미지 분석</li>
+            <li>이미지 아이덴티티 및 컬러 디렉팅</li>
+            <li>페이스·골격·체형별 맞춤 스타일링</li>
+            <li>개인 맞춤형 시그니처 리포트(PDF)</li>
+          </ul>
+          <p class="service-meta">48시간 이내 맞춤 리포트 제공</p>
+        </div>
+        <div class="service-action">
+          <a class="btn" href="pickle://mini-app?id=efaed2a7-a82d-4d72-ab5b-6fd0f8087f48">온라인 리포트 신청</a>
+          <p class="btn-note btn-note--blank" aria-hidden="true">&nbsp;</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-body">
+          <p class="service-en">PRIVATE IMAGE CONSULTING</p>
+          <div class="service-head">
+            <h3 class="service-title">청담동 프라이빗 이미지컨설팅</h3>
           </div>
-          <div class="frame-row">
-            <span class="frame-num">03</span>
-            <span>제이앤이미지 상담 전 사전 설문 요약</span>
+          <div class="service-desc">
+            <p>제이앤이미지 김지영 이미지 디렉터와 함께하는<br>프라이빗 맞춤 이미지컨설팅</p>
+            <p>정교한 분석과 세련된 미적 감각을 바탕으로<br>개인의 고유한 매력과 품격을 돋보이게 하는<br>시그니처 이미지를 설계합니다</p>
           </div>
-        </div>
-
-        <button class="btn-primary" id="btnStart">내 이미지 찾기</button>
-      </div>
-    </section>
-
-    <!-- 2. 설문 화면 -->
-    <section class="screen" id="screenSurvey">
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span class="section-tag" id="qSectionTag"></span>
-          <span class="step-count" id="qStepCount">01 / 10</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-      </div>
-
-      <h2 class="q-title" id="qTitle"></h2>
-      <p class="q-hint" id="qHint"></p>
-
-      <div id="qBody"></div>
-      <div class="limit-toast" id="limitToast"></div>
-
-      <div class="survey-nav">
-        <button class="btn-secondary" id="btnPrev">이전</button>
-        <button class="btn-primary" id="btnNext">다음</button>
-      </div>
-    </section>
-
-    <!-- 3. 결과 화면 -->
-    <section class="screen" id="screenResult">
-      <div class="result-hero">
-        <div class="result-label">My Signature Image</div>
-        <p class="signature-sentence" id="resSentence"></p>
-        <p class="result-scene-note" id="resSceneNote"></p>
-      </div>
-
-      <div class="section-card">
-        <h3 class="section-heading"><span class="dot"></span>이미지 키워드 3</h3>
-        <div class="keywords-grid" id="resKeywords"></div>
-      </div>
-
-      <div class="section-card">
-        <h3 class="section-heading"><span class="dot"></span>살릴 점과 조정할 점</h3>
-        <div class="balance-grid">
-          <div class="balance-box">
-            <div class="balance-tag">살릴 점 · Keep</div>
-            <p class="balance-text" id="resKeep"></p>
+          <div class="price-rows">
+            <div class="price-row">
+              <div>
+                <span class="price-name">Personal Color Consulting</span>
+                <span class="price-sub">퍼스널컬러 컨설팅</span>
+              </div>
+              <span class="price-val">₩150,000</span>
+            </div>
+            <div class="price-row">
+              <div>
+                <span class="price-name">Body Frame &amp; Styling</span>
+                <span class="price-sub">골격·체형 및 스타일링 컨설팅</span>
+              </div>
+              <span class="price-val">₩180,000</span>
+            </div>
+            <div class="price-row">
+              <div>
+                <span class="price-name">Signature Image Consulting</span>
+                <span class="price-sub">시그니처 토탈 이미지컨설팅</span>
+              </div>
+              <span class="price-val">₩280,000</span>
+            </div>
           </div>
-          <div class="balance-box">
-            <div class="balance-tag">조정할 점 · Refine</div>
-            <p class="balance-text" id="resAdjust"></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <h3 class="section-heading"><span class="dot"></span><span id="resDirectingTitle">이미지 디렉팅</span></h3>
-        <div class="directing-list" id="resDirecting"></div>
-      </div>
-
-      <div class="section-card">
-        <h3 class="section-heading"><span class="dot"></span>퍼스널브랜딩 문구</h3>
-        <div class="script-box">
-          <div class="script-label">프로필 한 줄 소개</div>
-          <p class="script-text" id="resOneLiner"></p>
-        </div>
-        <div class="script-box">
-          <div class="script-label" id="resSpeechLabel">20초 자기소개</div>
-          <p class="script-text" id="resSpeech"></p>
-        </div>
-      </div>
-
-      <div class="section-card" id="submitCard">
-        <h3 class="section-heading"><span class="dot"></span>컨설팅 전 사전 설문 보내기</h3>
-        <p style="margin:0 0 14px; font-size:13.5px; color:var(--text-muted); line-height:1.6;">
-          컨설팅 전 미리 확인하실 수 있도록 성함과 연락처를 남겨주시면 제이앤이미지로 바로 전달됩니다.
-        </p>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <input type="text" class="text-input" id="clientName" placeholder="성함 *" />
-          <input type="text" class="text-input" id="clientContact" placeholder="연락처 또는 네이버 예약자명 *" />
-          <input type="text" class="text-input" id="clientDate" placeholder="예약 일시 (선택 · 예: 12/15 오후 2시)" />
-          <button class="btn-primary btn-gold" id="btnSubmitEmail" type="button" style="margin-top:4px;">
-            제이앤이미지로 설문 결과 보내기
-          </button>
-          <div id="submitStatus" style="display:none; padding:12px 14px; border-radius:12px; background:var(--gold-soft); color:var(--gold-deep); font-size:13.5px; font-weight:600; line-height:1.5; text-align:center;"></div>
-        </div>
-      </div>
-
-      <div class="result-actions">
-        <a class="btn-primary btn-gold" id="btnConsult" href="https://m.booking.naver.com/booking/13/bizes/755858">
-          제이앤이미지 상담 문의
-        </a>
-        <div class="action-row">
-          <button class="btn-secondary" id="btnCopy">내 이미지 요약 복사</button>
-          <button class="btn-secondary" id="btnEdit">답변 수정</button>
-        </div>
-        <div class="booking-panel" id="copyPanel" style="margin-top:4px;">
-          <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:8px;">
-            아래 요약을 길게 눌러 복사하실 수 있어요.
-          </div>
-          <pre id="copyPreview" style="margin:0; white-space:pre-wrap; font-family:var(--font-sans); font-size:13px; line-height:1.6; color:var(--text); user-select:text; -webkit-user-select:text;"></pre>
-        </div>
-      </div>
-
-      <div class="booking-config">
-        <button class="booking-toggle" id="btnToggleBooking" type="button">상담 예약 링크 설정</button>
-        <div class="booking-panel" id="bookingPanel">
-          <div style="font-size:13px; color:var(--text-muted);">
-            제이앤이미지 예약 링크(네이버 예약, 카카오톡 채널 등)를 등록하면 결과 화면에 ‘제이앤이미지 상담 문의’ 버튼이 표시됩니다.
-          </div>
-          <div class="booking-row">
-            <input type="url" class="text-input" id="bookingUrlInput" placeholder="https://..." />
-            <button class="btn-secondary" id="btnSaveBooking" type="button">저장</button>
+          <p class="price-note">컨설팅 금액은 1인 기준이며, 2인 이상은<br>예약 시 인원 옵션을 선택하실 수 있습니다</p>
+          <div class="booking-intro">
+            <p class="booking-intro-en">Discover Your Signature</p>
+            <p class="booking-intro-ko">나만의 스타일, 나만의 품격</p>
+            <p class="booking-intro-sub">당신의 가치를 더욱 돋보이게 하는<br>청담동 제이앤이미지의 프라이빗 이미지 디렉팅</p>
           </div>
         </div>
+        <div class="service-action">
+          <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/755858" target="_blank" rel="noopener">프라이빗 이미지컨설팅 예약하기</a>
+          <p class="btn-note">네이버 예약을 통해 진행됩니다</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="guidelines">
+    <p class="section-en">02 — PHOTO GUIDELINES</p>
+    <h2 class="section-ko">정확한 이미지 분석을 위한 사진 가이드</h2>
+
+    <div class="photo-grid">
+      <div class="photo-card">
+        <div class="photo-pair">
+          <img src="guide-face-f.jpg" alt="여성 정면 얼굴 예시">
+          <img src="guide-face-m.jpg" alt="남성 정면 얼굴 예시">
+        </div>
+        <span class="photo-num">01</span>
+        <h3 class="photo-title">Face Portrait</h3>
+        <p class="photo-desc">자연광에서 촬영한<br>정면 얼굴 사진</p>
       </div>
-    </section>
+
+      <div class="photo-card">
+        <div class="photo-pair">
+          <img src="guide-full-f.jpg" alt="여성 정면 전신 예시">
+          <img src="guide-full-m.jpg" alt="남성 정면 전신 예시">
+        </div>
+        <span class="photo-num">02</span>
+        <h3 class="photo-title">Full-Length Portrait</h3>
+        <p class="photo-desc">전체적인 신체 비율이 드러나는<br>정면 전신 사진</p>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-pair">
+          <img src="guide-style-f.jpg" alt="여성 평소 착장 예시">
+          <img src="guide-style-m.jpg" alt="남성 평소 착장 예시">
+        </div>
+        <span class="photo-num">03</span>
+        <h3 class="photo-title">Personal Style</h3>
+        <p class="photo-desc">평소 즐겨 입는 스타일 또는<br>고민되는 착장 사진</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <p class="section-en">03 — THE CONSULTING PROCESS</p>
+    <h2 class="section-ko">컨설팅 진행 과정</h2>
+
+    <div class="process-list">
+      <div class="process-item">
+        <div class="step-code">STEP 01</div>
+        <div>
+          <h3 class="step-en">Application</h3>
+          <p class="step-ko">온라인 컨설팅 신청서 작성</p>
+          <p class="step-detail">개인의 이미지 특성, 미적 취향, 라이프스타일 및 추구하는 이미지를 작성해 주세요</p>
+        </div>
+      </div>
+
+      <div class="process-item">
+        <div class="step-code">STEP 02</div>
+        <div>
+          <h3 class="step-en">Photo Upload &amp; Payment</h3>
+          <p class="step-ko">사진 업로드 및 결제</p>
+          <p class="step-detail">신청서 내 사진 업로드 영역에 분석용 사진을 첨부하고 결제를 완료해 주세요</p>
+        </div>
+      </div>
+
+      <div class="process-item">
+        <div class="step-code">STEP 03</div>
+        <div>
+          <h3 class="step-en">Your Signature Report</h3>
+          <p class="step-ko">개인 맞춤형 이미지 리포트 제공</p>
+          <p class="step-detail">정교한 이미지 분석과 스타일링 방향을 담은 맞춤형 PDF 리포트를 48시간 이내에 이메일로 전달해 드립니다</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="application">
+    <p class="section-en">04 — ONLINE CONSULTING APPLICATION</p>
+    <h2 class="section-ko">온라인 시그니처 이미지컨설팅 신청서</h2>
+    <p class="app-discover">Discover Your Signature</p>
+    <p class="section-lead app-lead">당신의 고유한 매력과 추구하는 이미지를 이해하기 위한 첫 단계입니다.<br>아래 내용을 작성해 주시면 개인 맞춤형 이미지 리포트에 반영됩니다</p>
+
+    <div class="app-shell" id="appShell">
+      <div class="app-progress" id="appProgress">
+        <div class="app-progress-top">
+          <span class="app-progress-part" id="appStepLabel">PART 01 · Personal Information</span>
+          <span class="app-progress-count" id="appStepCount">01 / 08</span>
+        </div>
+        <div class="app-progress-track"><div class="app-progress-fill" id="appProgressFill"></div></div>
+      </div>
+
+      <form id="consultForm" novalidate>
+
+        <!-- PART 01 -->
+        <div class="app-step is-active" data-step="1">
+          <p class="app-part-en">PART 01. Personal Information</p>
+          <h3 class="app-part-ko">기본 정보</h3>
+
+          <div class="fld">
+            <label class="fld-label" for="f_name">성함 <span class="f-req">필수</span></label>
+            <input class="f-input" id="f_name" name="name" type="text" autocomplete="name" placeholder="성함을 입력해 주세요">
+          </div>
+
+          <fieldset class="q-block">
+            <legend class="q-title">성별 <span class="f-opt">선택</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="gender" value="여성"><span>여성</span></label>
+              <label class="chip"><input type="radio" name="gender" value="남성"><span>남성</span></label>
+              <label class="chip"><input type="radio" name="gender" value="기타"><span>기타</span></label>
+              <label class="chip"><input type="radio" name="gender" value="응답하지 않음"><span>응답하지 않음</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q-block">
+            <legend class="q-title">연령대 <span class="f-opt">선택</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="age" value="10대"><span>10대</span></label>
+              <label class="chip"><input type="radio" name="age" value="20대"><span>20대</span></label>
+              <label class="chip"><input type="radio" name="age" value="30대"><span>30대</span></label>
+              <label class="chip"><input type="radio" name="age" value="40대"><span>40대</span></label>
+              <label class="chip"><input type="radio" name="age" value="50대"><span>50대</span></label>
+              <label class="chip"><input type="radio" name="age" value="60대 이상"><span>60대 이상</span></label>
+            </div>
+          </fieldset>
+
+          <div class="fld">
+            <label class="fld-label" for="f_phone">연락처 <span class="f-req">필수</span></label>
+            <input class="f-input" id="f_phone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000">
+          </div>
+
+          <div class="fld">
+            <label class="fld-label" for="f_email">이메일 주소 <span class="f-req">필수</span><span class="f-note">리포트 수신용</span></label>
+            <input class="f-input" id="f_email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="example@naver.com">
+          </div>
+
+          <div class="fld">
+            <label class="fld-label" for="f_job">직업 및 주요 활동 분야 <span class="f-opt">선택</span></label>
+            <input class="f-input" id="f_job" name="job" type="text" placeholder="예: 브랜드 마케터, 프리랜서 디자이너">
+          </div>
+
+          <div class="fld-row">
+            <div class="fld">
+              <label class="fld-label" for="f_height">신장 (cm) <span class="f-opt">선택</span></label>
+              <input class="f-input" id="f_height" name="height" type="number" inputmode="decimal" placeholder="예: 165">
+            </div>
+            <div class="fld">
+              <label class="fld-label" for="f_weight">체중 (kg) <span class="f-opt">선택</span></label>
+              <input class="f-input" id="f_weight" name="weight" type="number" inputmode="decimal" placeholder="예: 55">
+            </div>
+          </div>
+
+          <div class="fld">
+            <label class="fld-label" for="f_size">평소 착용하는 의류 사이즈 <span class="f-opt">선택</span></label>
+            <input class="f-input" id="f_size" name="size" type="text" placeholder="예: 55 / S / M">
+          </div>
+        </div>
+
+        <!-- PART 02 -->
+        <div class="app-step" data-step="2">
+          <p class="app-part-en">PART 02. Image Identity</p>
+          <h3 class="app-part-ko">퍼스널 이미지 분석</h3>
+
+          <fieldset class="q-block">
+            <legend class="q-title">Q1. 현재 자신의 이미지를 어떻게 생각하시나요?</legend>
+            <p class="q-help">복수 선택 가능</p>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="q1" value="부드럽고 편안한"><span>부드럽고 편안한</span></label>
+              <label class="chip"><input type="checkbox" name="q1" value="밝고 친근한"><span>밝고 친근한</span></label>
+              <label class="chip"><input type="checkbox" name="q1" value="차분하고 단정한"><span>차분하고 단정한</span></label>
+              <label class="chip"><input type="checkbox" name="q1" value="지적이고 전문적인"><span>지적이고 전문적인</span></label>
+              <label class="chip"><input type="checkbox" name="q1" value="도시적이고 세련된"><span>도시적이고 세련된</span></label>
+              <label class="chip"><input type="checkbox" name="q1" value="화려하고 개성 있는"><span>화려하고 개성 있는</span></label>
+              <label class="chip"><input type="checkbox" name="q1" value="자연스럽고 활동적인"><span>자연스럽고 활동적인</span></label>
+              <label class="chip"><input type="checkbox" name="q1" value="기타" data-other="other_q1"><span>기타 (직접 입력)</span></label>
+            </div>
+            <div class="other-wrap" id="other_q1" hidden>
+              <input class="f-input" id="q1_other" type="text" placeholder="기타 내용을 직접 입력해 주세요">
+            </div>
+          </fieldset>
+
+          <fieldset class="q-block">
+            <legend class="q-title">Q2. 앞으로 추구하고 싶은 이미지는 무엇인가요?</legend>
+            <p class="q-help">복수 선택 가능</p>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="q2" value="우아하고 품격 있는"><span>우아하고 품격 있는</span></label>
+              <label class="chip"><input type="checkbox" name="q2" value="세련되고 감각적인"><span>세련되고 감각적인</span></label>
+              <label class="chip"><input type="checkbox" name="q2" value="지적이고 신뢰감 있는"><span>지적이고 신뢰감 있는</span></label>
+              <label class="chip"><input type="checkbox" name="q2" value="고급스럽고 절제된"><span>고급스럽고 절제된</span></label>
+              <label class="chip"><input type="checkbox" name="q2" value="부드럽고 친근한"><span>부드럽고 친근한</span></label>
+              <label class="chip"><input type="checkbox" name="q2" value="모던하고 도시적인"><span>모던하고 도시적인</span></label>
+              <label class="chip"><input type="checkbox" name="q2" value="자연스럽고 편안한"><span>자연스럽고 편안한</span></label>
+              <label class="chip"><input type="checkbox" name="q2" value="자신감 있고 카리스마 있는"><span>자신감 있고 카리스마 있는</span></label>
+              <label class="chip"><input type="checkbox" name="q2" value="기타" data-other="other_q2"><span>기타 (직접 입력)</span></label>
+            </div>
+            <div class="other-wrap" id="other_q2" hidden>
+              <input class="f-input" id="q2_other" type="text" placeholder="기타 내용을 직접 입력해 주세요">
+            </div>
+          </fieldset>
+
+          <fieldset class="q-block">
+            <legend class="q-title">Q3. 이미지컨설팅을 신청하시는 가장 중요한 목적은 무엇인가요?</legend>
+            <p class="q-help">복수 선택 가능</p>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="q3" value="나에게 어울리는 컬러 찾기"><span>나에게 어울리는 컬러 찾기</span></label>
+              <label class="chip"><input type="checkbox" name="q3" value="체형에 어울리는 스타일 찾기"><span>체형에 어울리는 스타일 찾기</span></label>
+              <label class="chip"><input type="checkbox" name="q3" value="세련된 이미지로 변화"><span>세련된 이미지로 변화</span></label>
+              <label class="chip"><input type="checkbox" name="q3" value="비즈니스 및 사회적 이미지 향상"><span>비즈니스 및 사회적 이미지 향상</span></label>
+              <label class="chip"><input type="checkbox" name="q3" value="퍼스널 브랜딩"><span>퍼스널 브랜딩</span></label>
+              <label class="chip"><input type="checkbox" name="q3" value="헤어 및 메이크업 스타일 개선"><span>헤어 및 메이크업 스타일 개선</span></label>
+              <label class="chip"><input type="checkbox" name="q3" value="특별한 행사 및 중요한 일정 준비"><span>특별한 행사 및 중요한 일정 준비</span></label>
+              <label class="chip"><input type="checkbox" name="q3" value="나만의 시그니처 이미지 구축"><span>나만의 시그니처 이미지 구축</span></label>
+              <label class="chip"><input type="checkbox" name="q3" value="기타" data-other="other_q3"><span>기타 (직접 입력)</span></label>
+            </div>
+            <div class="other-wrap" id="other_q3" hidden>
+              <input class="f-input" id="q3_other" type="text" placeholder="기타 내용을 직접 입력해 주세요">
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- PART 03 -->
+        <div class="app-step" data-step="3">
+          <p class="app-part-en">PART 03. Personal Color</p>
+          <h3 class="app-part-ko">퍼스널컬러 및 컬러 취향</h3>
+
+          <div class="fld">
+            <label class="fld-label" for="pc_like">평소 즐겨 착용하는 컬러 <span class="f-opt">선택</span></label>
+            <input class="f-input" id="pc_like" type="text" placeholder="예: 아이보리, 네이비, 카멜">
+          </div>
+
+          <div class="fld">
+            <label class="fld-label" for="pc_dislike">선호하지 않는 컬러 <span class="f-opt">선택</span></label>
+            <input class="f-input" id="pc_dislike" type="text" placeholder="예: 형광색, 연보라">
+          </div>
+
+          <div class="fld">
+            <label class="fld-label" for="pc_hair">현재 헤어컬러 <span class="f-opt">선택</span></label>
+            <input class="f-input" id="pc_hair" type="text" placeholder="예: 자연 흑발, 밝은 브라운">
+          </div>
+
+          <fieldset class="q-block">
+            <legend class="q-title">염색 여부 <span class="f-opt">선택</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="pc_dyed" value="있음"><span>있음</span></label>
+              <label class="chip"><input type="radio" name="pc_dyed" value="없음"><span>없음</span></label>
+            </div>
+          </fieldset>
+
+          <div class="fld">
+            <label class="fld-label" for="pc_lip">평소 사용하는 립컬러 <span class="f-opt">선택</span><span class="f-note">해당하는 경우</span></label>
+            <input class="f-input" id="pc_lip" type="text" placeholder="예: 로즈 브라운">
+          </div>
+
+          <fieldset class="q-block">
+            <legend class="q-title">퍼스널컬러 진단 경험 <span class="f-opt">선택</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="pc_exp" value="있음"><span>있음</span></label>
+              <label class="chip"><input type="radio" name="pc_exp" value="없음"><span>없음</span></label>
+            </div>
+          </fieldset>
+
+          <div class="fld">
+            <label class="fld-label" for="pc_result">기존 진단 결과 <span class="f-opt">선택</span><span class="f-note">있는 경우 직접 입력</span></label>
+            <input class="f-input" id="pc_result" type="text" placeholder="예: 봄 웜 라이트, 가을 뮤트">
+          </div>
+        </div>
+
+        <!-- PART 04 -->
+        <div class="app-step" data-step="4">
+          <p class="app-part-en">PART 04. Body Frame &amp; Styling</p>
+          <h3 class="app-part-ko">골격·체형 및 스타일 분석</h3>
+
+          <fieldset class="q-block">
+            <legend class="q-title">Q1. 평소 즐겨 착용하는 스타일은 무엇인가요?</legend>
+            <p class="q-help">복수 선택 가능</p>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="q4_style" value="클래식"><span>클래식</span></label>
+              <label class="chip"><input type="checkbox" name="q4_style" value="엘레강스"><span>엘레강스</span></label>
+              <label class="chip"><input type="checkbox" name="q4_style" value="모던 미니멀"><span>모던 미니멀</span></label>
+              <label class="chip"><input type="checkbox" name="q4_style" value="페미닌"><span>페미닌</span></label>
+              <label class="chip"><input type="checkbox" name="q4_style" value="매니시"><span>매니시</span></label>
+              <label class="chip"><input type="checkbox" name="q4_style" value="내추럴 캐주얼"><span>내추럴 캐주얼</span></label>
+              <label class="chip"><input type="checkbox" name="q4_style" value="스포티"><span>스포티</span></label>
+              <label class="chip"><input type="checkbox" name="q4_style" value="트렌디"><span>트렌디</span></label>
+              <label class="chip"><input type="checkbox" name="q4_style" value="기타" data-other="other_q4style"><span>기타</span></label>
+            </div>
+            <div class="other-wrap" id="other_q4style" hidden>
+              <input class="f-input" id="q4_style_other" type="text" placeholder="기타 스타일을 직접 입력해 주세요">
+            </div>
+          </fieldset>
+
+          <fieldset class="q-block">
+            <legend class="q-title">Q2. 스타일링할 때 가장 고민되는 부분은 무엇인가요?</legend>
+            <p class="q-help">복수 선택 가능</p>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="q4_concern" value="어깨 및 상체 라인"><span>어깨 및 상체 라인</span></label>
+              <label class="chip"><input type="checkbox" name="q4_concern" value="가슴 및 허리 라인"><span>가슴 및 허리 라인</span></label>
+              <label class="chip"><input type="checkbox" name="q4_concern" value="복부 및 골반 라인"><span>복부 및 골반 라인</span></label>
+              <label class="chip"><input type="checkbox" name="q4_concern" value="하체 및 다리 라인"><span>하체 및 다리 라인</span></label>
+              <label class="chip"><input type="checkbox" name="q4_concern" value="전체적인 신체 비율"><span>전체적인 신체 비율</span></label>
+              <label class="chip"><input type="checkbox" name="q4_concern" value="의상의 핏과 실루엣"><span>의상의 핏과 실루엣</span></label>
+              <label class="chip"><input type="checkbox" name="q4_concern" value="소재 및 디자인 선택"><span>소재 및 디자인 선택</span></label>
+              <label class="chip"><input type="checkbox" name="q4_concern" value="컬러 매치"><span>컬러 매치</span></label>
+              <label class="chip"><input type="checkbox" name="q4_concern" value="기타" data-other="other_q4concern"><span>기타</span></label>
+            </div>
+            <div class="other-wrap" id="other_q4concern" hidden>
+              <input class="f-input" id="q4_concern_other" type="text" placeholder="기타 고민을 직접 입력해 주세요">
+            </div>
+          </fieldset>
+
+          <div class="fld">
+            <label class="fld-label" for="q4_brand">Q3. 평소 선호하는 의류 브랜드는 무엇인가요? <span class="f-opt">선택</span></label>
+            <input class="f-input" id="q4_brand" type="text" placeholder="직접 입력해 주세요">
+          </div>
+
+          <div class="fld">
+            <label class="fld-label" for="q4_celeb">Q4. 닮고 싶은 이미지 또는 선호하는 셀럽이 있나요? <span class="f-opt">선택</span></label>
+            <input class="f-input" id="q4_celeb" type="text" placeholder="직접 입력해 주세요">
+          </div>
+        </div>
+
+        <!-- PART 05 -->
+        <div class="app-step" data-step="5">
+          <p class="app-part-en">PART 05. Lifestyle &amp; TPO</p>
+          <h3 class="app-part-ko">라이프스타일 및 이미지 활용</h3>
+
+          <fieldset class="q-block">
+            <legend class="q-title">Q1. 스타일링이 가장 필요한 상황은 무엇인가요?</legend>
+            <p class="q-help">복수 선택 가능</p>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="q5_situation" value="일상 및 데일리룩"><span>일상 및 데일리룩</span></label>
+              <label class="chip"><input type="checkbox" name="q5_situation" value="출근 및 비즈니스"><span>출근 및 비즈니스</span></label>
+              <label class="chip"><input type="checkbox" name="q5_situation" value="중요한 미팅 및 프레젠테이션"><span>중요한 미팅 및 프레젠테이션</span></label>
+              <label class="chip"><input type="checkbox" name="q5_situation" value="사교 모임 및 행사"><span>사교 모임 및 행사</span></label>
+              <label class="chip"><input type="checkbox" name="q5_situation" value="여행 및 여가 활동"><span>여행 및 여가 활동</span></label>
+              <label class="chip"><input type="checkbox" name="q5_situation" value="데이트 및 특별한 기념일"><span>데이트 및 특별한 기념일</span></label>
+              <label class="chip"><input type="checkbox" name="q5_situation" value="SNS 및 퍼스널 브랜딩"><span>SNS 및 퍼스널 브랜딩</span></label>
+              <label class="chip"><input type="checkbox" name="q5_situation" value="기타" data-other="other_q5"><span>기타</span></label>
+            </div>
+            <div class="other-wrap" id="other_q5" hidden>
+              <input class="f-input" id="q5_situation_other" type="text" placeholder="기타 상황을 직접 입력해 주세요">
+            </div>
+          </fieldset>
+
+          <div class="fld">
+            <label class="fld-label" for="q5_free">Q2. 평소 이미지와 스타일에 대한 고민이나 컨설팅을 통해 개선하고 싶은 부분을 자유롭게 작성해 주세요 <span class="f-opt">선택</span></label>
+            <textarea class="f-textarea" id="q5_free" rows="6" placeholder="자유롭게 작성해 주세요"></textarea>
+          </div>
+        </div>
+
+        <!-- PART 06 -->
+        <div class="app-step" data-step="6">
+          <p class="app-part-en">PART 06. Photo Upload</p>
+          <h3 class="app-part-ko">이미지 분석용 사진 제출</h3>
+          <p class="app-intro-text">정확도 높은 이미지 분석을 위해 아래 가이드에 따라 촬영한 사진을 업로드해 주세요</p>
+
+          <div class="up-card" id="upcard-face">
+            <p class="up-eyebrow">PHOTO 01. Face</p>
+            <h4 class="up-title">정면 얼굴 사진 <span class="f-req">필수</span></h4>
+            <ul class="up-guide">
+              <li>자연광에서 촬영한 정면 사진</li>
+              <li>필터 및 보정 기능 사용 금지</li>
+              <li>가급적 메이크업하지 않은 상태</li>
+              <li>얼굴 윤곽과 이목구비가 잘 보이는 사진</li>
+            </ul>
+            <div class="up-zone" id="zone-face" data-slot="face">
+              <div class="up-empty" id="up-empty-face">
+                <div class="up-btns">
+                  <button type="button" class="ubtn" onclick="triggerPick('face','album')">사진첩에서 선택</button>
+                  <button type="button" class="ubtn" onclick="triggerPick('face','camera')">카메라로 촬영</button>
+                </div>
+                <p class="up-note">PC에서는 파일 첨부 및 드래그 앤 드롭 · JPG, JPEG, PNG, HEIC · 사진당 최대 20MB</p>
+              </div>
+              <div class="up-preview" id="up-prev-face" hidden>
+                <img id="up-img-face" alt="정면 얼굴 사진 미리보기">
+                <p class="up-name" id="up-name-face"></p>
+                <div class="up-bar"><div class="up-bar-fill" id="up-bar-face"></div></div>
+                <p class="up-status" id="up-status-face"></p>
+                <div class="up-btns">
+                  <button type="button" class="ubtn" onclick="triggerPick('face','album')">교체</button>
+                  <button type="button" class="ubtn" onclick="removePhoto('face')">삭제</button>
+                </div>
+              </div>
+              <p class="up-err" id="up-err-face" hidden></p>
+            </div>
+            <input type="file" id="file-face-album" accept="image/jpeg,image/png,image/heic,image/heif,image/*" hidden onchange="onPick('face', this)">
+            <input type="file" id="file-face-camera" accept="image/*" capture="environment" hidden onchange="onPick('face', this)">
+          </div>
+
+          <div class="up-card" id="upcard-body">
+            <p class="up-eyebrow">PHOTO 02. Body</p>
+            <h4 class="up-title">정면 전신 사진 <span class="f-req">필수</span></h4>
+            <ul class="up-guide">
+              <li>머리부터 발끝까지 보이는 사진</li>
+              <li>신체 실루엣을 확인할 수 있는 의상 착용</li>
+              <li>양팔을 자연스럽게 내린 정면 자세</li>
+              <li>과도한 포즈 및 사진 보정 금지</li>
+            </ul>
+            <div class="up-zone" id="zone-body" data-slot="body">
+              <div class="up-empty" id="up-empty-body">
+                <div class="up-btns">
+                  <button type="button" class="ubtn" onclick="triggerPick('body','album')">사진첩에서 선택</button>
+                  <button type="button" class="ubtn" onclick="triggerPick('body','camera')">카메라로 촬영</button>
+                </div>
+                <p class="up-note">PC에서는 파일 첨부 및 드래그 앤 드롭 · JPG, JPEG, PNG, HEIC · 사진당 최대 20MB</p>
+              </div>
+              <div class="up-preview" id="up-prev-body" hidden>
+                <img id="up-img-body" alt="정면 전신 사진 미리보기">
+                <p class="up-name" id="up-name-body"></p>
+                <div class="up-bar"><div class="up-bar-fill" id="up-bar-body"></div></div>
+                <p class="up-status" id="up-status-body"></p>
+                <div class="up-btns">
+                  <button type="button" class="ubtn" onclick="triggerPick('body','album')">교체</button>
+                  <button type="button" class="ubtn" onclick="removePhoto('body')">삭제</button>
+                </div>
+              </div>
+              <p class="up-err" id="up-err-body" hidden></p>
+            </div>
+            <input type="file" id="file-body-album" accept="image/jpeg,image/png,image/heic,image/heif,image/*" hidden onchange="onPick('body', this)">
+            <input type="file" id="file-body-camera" accept="image/*" capture="environment" hidden onchange="onPick('body', this)">
+          </div>
+
+          <div class="up-card" id="upcard-side">
+            <p class="up-eyebrow">PHOTO 03. Side Profile</p>
+            <h4 class="up-title">측면 전신 사진 <span class="f-req">필수</span></h4>
+            <ul class="up-guide">
+              <li>신체의 측면 실루엣이 잘 보이는 사진</li>
+              <li>자연스럽게 서 있는 자세</li>
+              <li>신체 라인을 가리지 않는 의상 착용</li>
+            </ul>
+            <div class="up-zone" id="zone-side" data-slot="side">
+              <div class="up-empty" id="up-empty-side">
+                <div class="up-btns">
+                  <button type="button" class="ubtn" onclick="triggerPick('side','album')">사진첩에서 선택</button>
+                  <button type="button" class="ubtn" onclick="triggerPick('side','camera')">카메라로 촬영</button>
+                </div>
+                <p class="up-note">PC에서는 파일 첨부 및 드래그 앤 드롭 · JPG, JPEG, PNG, HEIC · 사진당 최대 20MB</p>
+              </div>
+              <div class="up-preview" id="up-prev-side" hidden>
+                <img id="up-img-side" alt="측면 전신 사진 미리보기">
+                <p class="up-name" id="up-name-side"></p>
+                <div class="up-bar"><div class="up-bar-fill" id="up-bar-side"></div></div>
+                <p class="up-status" id="up-status-side"></p>
+                <div class="up-btns">
+                  <button type="button" class="ubtn" onclick="triggerPick('side','album')">교체</button>
+                  <button type="button" class="ubtn" onclick="removePhoto('side')">삭제</button>
+                </div>
+              </div>
+              <p class="up-err" id="up-err-side" hidden></p>
+            </div>
+            <input type="file" id="file-side-album" accept="image/jpeg,image/png,image/heic,image/heif,image/*" hidden onchange="onPick('side', this)">
+            <input type="file" id="file-side-camera" accept="image/*" capture="environment" hidden onchange="onPick('side', this)">
+          </div>
+
+          <div class="up-card" id="upcard-style">
+            <p class="up-eyebrow">PHOTO 04. Style Reference</p>
+            <h4 class="up-title">평소 스타일 사진 <span class="f-opt">선택</span></h4>
+            <p class="up-intro">평소 즐겨 착용하는 의상이나 선호하는 스타일의 사진을 첨부해 주세요</p>
+            <div class="up-zone" id="zone-style" data-slot="style">
+              <div class="up-empty" id="up-empty-style">
+                <div class="up-btns">
+                  <button type="button" class="ubtn" onclick="triggerPick('style','album')">사진첩에서 선택</button>
+                  <button type="button" class="ubtn" onclick="triggerPick('style','camera')">카메라로 촬영</button>
+                </div>
+                <p class="up-note">PC에서는 파일 첨부 및 드래그 앤 드롭 · JPG, JPEG, PNG, HEIC · 사진당 최대 20MB</p>
+              </div>
+              <div class="up-preview" id="up-prev-style" hidden>
+                <img id="up-img-style" alt="평소 스타일 사진 미리보기">
+                <p class="up-name" id="up-name-style"></p>
+                <div class="up-bar"><div class="up-bar-fill" id="up-bar-style"></div></div>
+                <p class="up-status" id="up-status-style"></p>
+                <div class="up-btns">
+                  <button type="button" class="ubtn" onclick="triggerPick('style','album')">교체</button>
+                  <button type="button" class="ubtn" onclick="removePhoto('style')">삭제</button>
+                </div>
+              </div>
+              <p class="up-err" id="up-err-style" hidden></p>
+            </div>
+            <input type="file" id="file-style-album" accept="image/jpeg,image/png,image/heic,image/heif,image/*" hidden onchange="onPick('style', this)">
+            <input type="file" id="file-style-camera" accept="image/*" capture="environment" hidden onchange="onPick('style', this)">
+          </div>
+
+          <p class="up-privacy-note">업로드하신 사진은 비공개로 저장되며 관리자만 열람할 수 있습니다</p>
+        </div>
+
+        <!-- PART 07 -->
+        <div class="app-step" data-step="7">
+          <p class="app-part-en">PART 07. Privacy &amp; Consent</p>
+          <h3 class="app-part-ko">개인정보 수집 및 이용 동의</h3>
+
+          <div class="consent-list">
+            <div class="c-item">
+              <div class="c-row">
+                <label class="c-check">
+                  <input type="checkbox" id="cPrivacy">
+                  <span>개인정보 수집 및 이용 동의 <span class="f-req">필수</span></span>
+                </label>
+                <button type="button" class="c-toggle" onclick="togglePanel('pPrivacy')">내용 보기</button>
+              </div>
+              <div class="c-panel" id="pPrivacy">
+                <strong>1. 수집하는 개인정보 항목</strong>
+                <p>필수: 성함, 연락처, 이메일 주소<br>선택: 성별, 연령대, 직업 및 주요 활동 분야, 신장, 체중, 평소 착용 사이즈, 이미지·스타일 관련 응답</p>
+                <strong>2. 개인정보의 수집 및 이용 목적</strong>
+                <p>온라인 시그니처 이미지 리포트의 제작·발송, 이미지 분석 및 맞춤 컨설팅 제공, 신청 확인, 결제 확인 및 고객 문의 응대</p>
+                <strong>3. 보유 및 이용 기간</strong>
+                <p>리포트 발송 완료 후 6개월 이내 파기합니다. 다만 관계 법령에 따라 보존하여야 하는 경우에는 해당 기간 동안 보관합니다. 삭제를 요청하시는 경우 지체 없이 파기합니다.</p>
+                <strong>4. 동의 거부 권리 및 불이익</strong>
+                <p>개인정보 수집 및 이용에 동의를 거부하실 권리가 있습니다. 다만 필수 항목에 동의하지 않으시면 온라인 컨설팅 신청 및 리포트 제공이 어렵습니다.</p>
+                <strong>5. 문의처</strong>
+                <p>제이앤이미지 퍼스널이미지브랜딩 연구소 · femme617@naver.com</p>
+              </div>
+            </div>
+
+            <div class="c-item">
+              <div class="c-row">
+                <label class="c-check">
+                  <input type="checkbox" id="cPhoto">
+                  <span>이미지 분석을 위한 사진 수집 및 이용 동의 <span class="f-req">필수</span></span>
+                </label>
+                <button type="button" class="c-toggle" onclick="togglePanel('pPhoto')">내용 보기</button>
+              </div>
+              <div class="c-panel" id="pPhoto">
+                <strong>1. 수집하는 사진</strong>
+                <p>정면 얼굴 사진, 정면 전신 사진, 측면 전신 사진, 평소 스타일 참고 사진</p>
+                <strong>2. 수집 및 이용 목적</strong>
+                <p>퍼스널컬러, 얼굴형, 골격·체형, 스타일 분석을 통한 개인 맞춤형 이미지 리포트 제작</p>
+                <strong>3. 보유 및 이용 기간</strong>
+                <p>리포트 발송 완료 후 6개월 이내 파기하며, 삭제를 요청하시는 경우 지체 없이 파기합니다.</p>
+                <strong>4. 비공개 보관 및 동의 거부 권리</strong>
+                <p>제출하신 사진은 비공개로 저장되며 관리자만 열람할 수 있습니다. 별도의 동의 없이 홍보 및 외부 공개에 사용되지 않습니다. 사진 수집 및 이용에 동의를 거부하실 권리가 있으며, 동의하지 않으시는 경우 이미지 분석 기반의 리포트 제공이 어렵습니다.</p>
+              </div>
+            </div>
+
+            <div class="c-item">
+              <div class="c-row">
+                <label class="c-check">
+                  <input type="checkbox" id="cTerms">
+                  <span>온라인 컨설팅 서비스 이용약관 동의 <span class="f-req">필수</span></span>
+                </label>
+                <button type="button" class="c-toggle" onclick="togglePanel('pTerms')">내용 보기</button>
+              </div>
+              <div class="c-panel" id="pTerms">
+                <strong>제1조 (목적)</strong>
+                <p>본 약관은 제이앤이미지 퍼스널이미지브랜딩 연구소(이하 "연구소")가 제공하는 온라인 시그니처 이미지컨설팅 서비스의 이용 조건과 절차를 정합니다.</p>
+                <strong>제2조 (서비스 내용)</strong>
+                <p>연구소는 신청자가 제출한 설문 응답과 사진을 바탕으로 개인 맞춤형 이미지 리포트(PDF)를 제작하여 신청 이메일로 전달합니다.</p>
+                <strong>제3조 (신청 및 결제)</strong>
+                <p>온라인 신청서 작성과 사진 업로드, 결제가 모두 완료된 시점부터 48시간 이내에 리포트를 발송합니다. 결제 금액은 온라인 시그니처 이미지 리포트 1건당 ₩99,000입니다.</p>
+                <strong>제4조 (취소 및 환불)</strong>
+                <p>리포트 제작 착수 전까지 요청하신 경우 전액 환불이 가능합니다. 제작이 시작된 이후에는 진행 정도에 따라 환불 금액이 조정될 수 있습니다.</p>
+                <strong>제5조 (이용자의 의무)</strong>
+                <p>신청자는 본인의 사진과 정확한 정보를 제출하여야 하며, 타인의 사진을 도용하거나 허위 정보를 제출하여 발생하는 책임은 신청자에게 있습니다.</p>
+                <strong>제6조 (면책)</strong>
+                <p>촬영 환경, 조명 및 카메라의 색상 표현에 따라 실제 진단 결과에 차이가 있을 수 있으며, 온라인 리포트는 의학적 진단 또는 치료를 대신하지 않습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="consent-note">제출하신 개인정보와 사진은 이미지컨설팅 및 맞춤 리포트 제작을 위한 목적으로만 이용되며, 별도의 동의 없이 홍보 및 외부 공개에 사용되지 않습니다</p>
+
+          <div class="cg-block" id="consultGuide">
+            <p class="cg-eyebrow">CONSULTING GUIDELINES</p>
+            <h3 class="cg-title">온라인 이미지컨설팅 이용 안내</h3>
+            <div class="cg-text">
+              <p>온라인 이미지컨설팅은 제출하신 사진과 설문을 기반으로 개인의 이미지 특성, 미적 취향 및 스타일링 방향을 분석하는 맞춤형 서비스입니다</p>
+              <p>촬영 환경, 조명 및 카메라의 색상 표현에 따라 실제 퍼스널컬러와 골격·체형 분석 결과에 차이가 있을 수 있습니다</p>
+              <p>보다 정밀한 퍼스널컬러 및 골격 진단과 심도 있는 이미지 디렉팅을 원하시는 경우, 청담동 제이앤이미지의 프라이빗 이미지컨설팅을 권장합니다</p>
+            </div>
+
+            <label class="cg-check">
+              <input type="checkbox" id="cGuide">
+              <span>온라인 이미지컨설팅의 분석 방식 및 이용 안내를 확인하였습니다 <span class="f-req">필수</span></span>
+            </label>
+
+            <div class="cg-private">
+              <p class="cg-private-en">Private Image Consulting</p>
+              <p class="cg-private-ko">더 깊이 있는 분석, 더욱 정교한 이미지 디렉팅</p>
+              <a href="https://m.booking.naver.com/booking/13/bizes/755858" target="_blank" rel="noopener" onclick="saveDraft()">청담동 프라이빗 이미지컨설팅 예약하기 →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART 08 -->
+        <div class="app-step" data-step="8">
+          <p class="app-part-en">PART 08. Payment</p>
+          <h3 class="app-part-ko">신청 및 결제</h3>
+
+          <div class="pay-box">
+            <div class="pay-row">
+              <p class="pay-name">온라인 시그니처 이미지 리포트</p>
+              <p class="pay-amount">₩99,000</p>
+            </div>
+            <p class="pay-note">결제가 완료되면 신청서와 사진이 접수되며, 신청 자료와 결제가 모두 확인된 시점부터 48시간 이내에 등록하신 이메일로 개인 맞춤형 PDF 리포트를 전달해 드립니다</p>
+          </div>
+
+          <button type="button" class="btn" id="btnSubmit" onclick="submitApplication()">신청서 제출 및 결제하기</button>
+          <p class="pay-note" id="payErr"></p>
+        </div>
+
+      </form>
+
+      <div class="app-error" id="appError" hidden></div>
+
+      <div class="app-nav" id="appNav">
+        <button type="button" class="btn-outline" id="btnPrev">← 이전</button>
+        <button type="button" class="btn" id="btnNext">다음 단계 →</button>
+      </div>
+
+      <div class="app-complete" id="appComplete" hidden>
+        <p class="ac-en">Your Signature Journey Begins</p>
+        <p class="ac-ko">당신만의 시그니처를 발견하는 여정이 시작됩니다</p>
+        <p class="ac-done">온라인 이미지컨설팅 신청이 완료되었습니다</p>
+        <p class="ac-desc">제출하신 정보를 바탕으로 정교한 이미지 분석을 진행하며, 신청 자료와 결제가 모두 확인된 시점부터 48시간 이내에 개인 맞춤형 PDF 리포트를 등록하신 이메일로 전달해 드립니다</p>
+        <p class="ac-brand">J&amp;Image<br>Personal Image Branding</p>
+        <p class="ac-no" id="acNo"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="brand-footer">
+    <p class="footer-brand">J &amp; IMAGE</p>
+    <p class="footer-role">PERSONAL IMAGE DIRECTING</p>
+    <p class="footer-motto-en">The Art of Being You</p>
+    <p class="footer-motto-ko">당신만의 시그니처,<br>품격 있는 변화를 디자인합니다</p>
+    <p class="footer-director">Image Director 김지영</p>
+    <p class="footer-loc">CHUNGDAM · SEOUL</p>
+
+    <div class="footer-links">
+      <a href="https://m.booking.naver.com/booking/13/bizes/755858" target="_blank" rel="noopener">Naver Booking</a>
+      <a href="https://www.instagram.com/jandimage/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://pf.kakao.com/_xeNAjxj" target="_blank" rel="noopener">Kakao Channel</a>
+      <a href="prompt:제이앤이미지 이메일(femme617@naver.com)로 문의 내용을 보내고 싶어요.">femme617@naver.com</a>
+      <a href="#" id="adminLink" onclick="openAdmin();return false;">관리자</a>
+    </div>
+  </footer>
+
+<div class="admin-overlay" id="adminGate" hidden>
+  <div class="admin-gate">
+    <p class="admin-eyebrow">ADMIN</p>
+    <h3 class="adm-d-title" style="margin-bottom:6px;">관리자 인증</h3>
+    <p class="adm-note" style="margin:0 0 4px;">온라인 컨설팅 신청 관리 페이지입니다</p>
+    <input type="password" id="adminKeyInput" inputmode="numeric" placeholder="관리자 비밀번호" autocomplete="off">
+    <button type="button" class="btn" onclick="adminLogin()">확인</button>
+    <p class="admin-gate-msg" id="adminGateMsg"></p>
+    <button type="button" class="c-toggle" onclick="closeAdmin()">닫기</button>
   </div>
+</div>
 
-  <div class="toast-bar" id="toastBar"></div>
+<div class="admin-overlay" id="adminPanel" hidden>
+  <div class="admin-inner">
+    <div class="admin-head">
+      <div>
+        <p class="admin-eyebrow">J &amp; IMAGE · ADMIN</p>
+        <h2>온라인 컨설팅 신청 관리</h2>
+      </div>
+      <button type="button" class="adm-x" onclick="closeAdmin()">닫기</button>
+    </div>
+    <div class="adm-summary" id="admSummary"></div>
+    <div class="adm-list" id="admList"></div>
+    <div class="adm-detail" id="admDetail" hidden></div>
+  </div>
+</div>
 
-  <script>
-    (function () {
-      const QUESTIONS = [
-        {
-          id: 'q1_values',
-          section: '① 나를 설명하는 가치와 강점',
-          title: '일과 관계에서 가장 중요하게 여기는 가치는 무엇인가요?',
-          hint: '최대 3개까지 선택할 수 있어요.',
-          type: 'multi',
-          max: 3,
-          allowCustom: true,
-          customPlaceholder: '직접 입력 (예: 꾸준함, 배움)',
-          options: [
-            '신뢰와 진정성',
-            '전문성과 실행력',
-            '따뜻한 배려',
-            '창의성과 감각',
-            '유연한 소통',
-            '명확한 기준',
-            '직접 입력'
-          ]
-        },
-        {
-          id: 'q2_strengths',
-          section: '① 나를 설명하는 가치와 강점',
-          title: '주변에서 인정받거나 내가 가장 잘 발휘하는 강점은 무엇인가요?',
-          hint: '최대 3개까지 선택해 주세요.',
-          type: 'multi',
-          max: 3,
-          allowCustom: true,
-          customPlaceholder: '직접 입력 (예: 위기 대처, 섬세한 관찰)',
-          options: [
-            '차분한 경청과 공감',
-            '논리적인 정리와 설득',
-            '디테일을 챙기는 완성도',
-            '분위기를 이끄는 에너지',
-            '안정감 있는 리더십',
-            '빠른 판단과 추진력',
-            '직접 입력'
-          ]
-        },
-        {
-          id: 'q3_current',
-          section: '② 현재 이미지와 원하는 이미지',
-          title: '지금 주변에서 가장 자주 듣는 인상은 어떤 편인가요?',
-          hint: '현재 나의 첫인상이나 평판을 최대 3개 골라주세요.',
-          type: 'multi',
-          max: 3,
-          allowCustom: true,
-          customPlaceholder: '직접 입력 (예: 성실해 보인다)',
-          options: [
-            '차분하고 단정하다',
-            '친근하고 부드럽다',
-            '똑 부러지고 전문적이다',
-            '조용하고 신중하다',
-            '화려하고 개성 있다',
-            '편안하고 자연스럽다',
-            '어려 보이고 가볍다',
-            '직접 입력'
-          ]
-        },
-        {
-          id: 'q4_desired',
-          section: '② 현재 이미지와 원하는 이미지',
-          title: '앞으로 사람들에게 남기고 싶은 인상은 무엇인가요?',
-          hint: '최대 3개까지 선택할 수 있어요.',
-          type: 'multi',
-          max: 3,
-          allowCustom: true,
-          customPlaceholder: '직접 입력 (예: 여유 있고 품격 있는)',
-          options: [
-            '신뢰감이 느껴지는',
-            '세련되고 감각적인',
-            '온화하고 다가서기 쉬운',
-            '카리스마 있고 당당한',
-            '단정하고 깔끔한',
-            '지적이고 설득력 있는',
-            '직접 입력'
-          ]
-        },
-        {
-          id: 'q5_keep',
-          section: '② 현재 이미지와 원하는 이미지',
-          title: '현재 이미지에서 꼭 지키고 살리고 싶은 점은 무엇인가요?',
-          hint: '가장 마음에 드는 나만의 결을 골라주세요.',
-          type: 'single',
-          allowCustom: true,
-          customPlaceholder: '직접 입력 (예: 솔직한 웃음)',
-          options: [
-            '자연스럽고 편안한 분위기',
-            '성실하고 믿음직한 느낌',
-            '밝고 긍정적인 에너지',
-            '차분하고 안정적인 톤',
-            '센스 있고 감각적인 무드',
-            '직접 입력'
-          ]
-        },
-        {
-          id: 'q6_scene',
-          section: '③ 이미지가 필요한 장면',
-          title: '지금 시그니처 이미지가 가장 필요한 장면은 어디인가요?',
-          hint: '가장 중요한 장면 하나를 선택해 주세요.',
-          type: 'single',
-          allowCustom: false,
-          options: [
-            '고객 미팅',
-            '강의·발표',
-            '면접',
-            '프로필 촬영',
-            '일상과 모임'
-          ]
-        },
-        {
-          id: 'q7_concern',
-          section: '③ 이미지가 필요한 장면',
-          title: '그 자리에서 주로 느끼는 이미지 고민은 무엇인가요?',
-          hint: '가장 가까운 고민 하나를 골라주세요.',
-          type: 'single',
-          allowCustom: true,
-          customPlaceholder: '직접 입력 (예: 긴장하면 말이 빨라져요)',
-          options: [
-            '전문성과 무게감이 덜 느껴질까 봐',
-            '너무 딱딱하거나 차가워 보일까 봐',
-            '내 강점과 분위기가 잘 안 드러나서',
-            '상황에 맞는 옷차림·스타일링이 어려워서',
-            '사진이나 첫인상에서 어색해 보여서',
-            '직접 입력'
-          ]
-        },
-        {
-          id: 'q8_style',
-          section: '④ 스타일 취향과 이미지 컨설팅 결과',
-          title: '평소 즐겨 입는 스타일은 어떤 쪽에 가까운가요?',
-          hint: '최대 2개까지 선택할 수 있어요.',
-          type: 'multi',
-          max: 2,
-          allowCustom: true,
-          customPlaceholder: '직접 입력 (예: 프레피, 아메카지)',
-          options: [
-            '미니멀·모던',
-            '클래식·포멀',
-            '내추럴·캐주얼',
-            '페미닌·우아한',
-            '시크·도시적인',
-            '직접 입력'
-          ]
-        },
-        {
-          id: 'q9_silhouette',
-          section: '④ 스타일 취향과 이미지 컨설팅 결과',
-          title: '선호하는 실루엣과 소재는 무엇인가요?',
-          hint: '손이 자주 가는 핏과 질감을 골라주세요.',
-          type: 'single',
-          allowCustom: true,
-          customPlaceholder: '직접 입력 (예: 세미 오버핏 코튼)',
-          options: [
-            '체형에 딱 맞는 테일러드·탄탄한 울/코튼',
-            '여유 있게 떨어지는 릴렉스드·린넨/니트',
-            '부드럽게 흐르는 드레이프·실크/시폰',
-            '깔끔한 직선 핏·매트하고 매끈한 소재',
-            '직접 입력'
-          ]
-        },
-        {
-          id: 'q10_diagnosis',
-          section: '④ 스타일 취향과 이미지 컨설팅 결과',
-          title: '이미 알고 계신 퍼스널컬러와 골격진단 결과가 있나요?',
-          hint: '모르셔도 괜찮아요. 입력하신 경우에만 추천에 반영하고, 설문만으로 유형을 판정하지 않아요.',
-          type: 'diagnosis',
-          colors: ['잘 모르겠어요', '봄 웜톤', '여름 쿨톤', '가을 웜톤', '겨울 쿨톤'],
-          bones: ['잘 모르겠어요', '스트레이트', '웨이브', '내추럴']
-        }
-      ];
 
-      const STORAGE_PREFIX = 'jimage_sig_';
-      const BOOKING_KEY = 'jimage_booking_url';
-      const DEFAULT_BOOKING_URL = 'https://m.booking.naver.com/booking/13/bizes/755858';
-      const STEP_KEY = 'jimage_current_step';
-      const VIEW_KEY = 'jimage_current_view';
+</div>
 
-      const state = {
-        step: 0,
-        view: 'start',
-        answers: {},
-        bookingUrl: ''
-      };
+<script>
+  /* ============================================================
+     ONLINE CONSULTING APPLICATION — wizard
+     ============================================================ */
+  var APP_TOTAL = 8;
+  var appStep = 1;
+  var DRAFT_KEY = 'jai_app_draft_v1';
 
-      function loadState() {
-        QUESTIONS.forEach((q) => {
-          const raw = localStorage.getItem(STORAGE_PREFIX + q.id);
-          if (raw) {
-            try {
-              state.answers[q.id] = JSON.parse(raw);
-            } catch (e) {}
-          }
-          if (!state.answers[q.id]) {
-            if (q.type === 'diagnosis') {
-              state.answers[q.id] = { color: '잘 모르겠어요', bone: '잘 모르겠어요' };
-            } else {
-              state.answers[q.id] = { selected: [], custom: '' };
-            }
-          }
-        });
-        const savedStep = parseInt(localStorage.getItem(STEP_KEY) || '0', 10);
-        if (!isNaN(savedStep) && savedStep >= 0 && savedStep < QUESTIONS.length) {
-          state.step = savedStep;
-        }
-        const savedView = localStorage.getItem(VIEW_KEY);
-        if (savedView === 'survey' || savedView === 'result' || savedView === 'start') {
-          state.view = savedView;
-        }
-        state.bookingUrl = localStorage.getItem(BOOKING_KEY) || DEFAULT_BOOKING_URL;
+  var STEP_LABELS = {
+    1: 'PART 01 · Personal Information',
+    2: 'PART 02 · Image Identity',
+    3: 'PART 03 · Personal Color',
+    4: 'PART 04 · Body Frame & Styling',
+    5: 'PART 05 · Lifestyle & TPO',
+    6: 'PART 06 · Photo Upload',
+    7: 'PART 07 · Privacy & Consent',
+    8: 'PART 08 · Payment'
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function ce(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function selectProgram(type) {
+    var g = (type === '남성') ? '남성' : '여성';
+    var el = document.querySelector('#consultForm input[name="gender"][value="' + g + '"]');
+    if (el) el.checked = true;
+    saveDraft();
+  }
+
+  /* ---------------- steps ---------------- */
+
+  function showStep(n, noScroll) {
+    appStep = n;
+    var steps = document.querySelectorAll('.app-step');
+    for (var i = 0; i < steps.length; i++) {
+      steps[i].classList.toggle('is-active', Number(steps[i].getAttribute('data-step')) === n);
+    }
+    $('appStepLabel').textContent = STEP_LABELS[n];
+    $('appStepCount').textContent = ('0' + n).slice(-2) + ' / ' + ('0' + APP_TOTAL).slice(-2);
+    $('appProgressFill').style.width = (n / APP_TOTAL * 100) + '%';
+    $('btnPrev').hidden = (n === 1);
+    $('btnNext').hidden = (n === 8);
+    clearError();
+    if (!noScroll) {
+      var target = $('appProgress');
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function clearError() {
+    var box = $('appError');
+    if (box) box.hidden = true;
+    var bad = document.querySelectorAll('#consultForm .is-invalid');
+    for (var i = 0; i < bad.length; i++) bad[i].classList.remove('is-invalid');
+  }
+
+  function showError(msg, el) {
+    clearError();
+    var box = $('appError');
+    box.textContent = msg;
+    box.hidden = false;
+    if (el) {
+      el.classList.add('is-invalid');
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      if (el.focus) {
+        try { el.focus({ preventScroll: true }); } catch (e) {}
       }
+    }
+    return false;
+  }
 
-      function saveAnswer(qId) {
-        localStorage.setItem(STORAGE_PREFIX + qId, JSON.stringify(state.answers[qId]));
-      }
-
-      function setView(viewName) {
-        state.view = viewName;
-        localStorage.setItem(VIEW_KEY, viewName);
-        document.querySelectorAll('.screen').forEach((el) => el.classList.remove('active'));
-        if (viewName === 'start') document.getElementById('screenStart').classList.add('active');
-        if (viewName === 'survey') document.getElementById('screenSurvey').classList.add('active');
-        if (viewName === 'result') document.getElementById('screenResult').classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function showToast(msg) {
-        const el = document.getElementById('toastBar');
-        el.textContent = msg;
-        el.classList.add('show');
-        setTimeout(() => el.classList.remove('show'), 2200);
-      }
-
-      function resolveSelectedList(qId) {
-        const ans = state.answers[qId] || { selected: [], custom: '' };
-        return (ans.selected || []).map((item) => {
-          if (item === '직접 입력') {
-            return (ans.custom || '').trim() || '나만의 고유한 결';
-          }
-          return item;
-        });
-      }
-
-      function isQuestionValid(q) {
-        const ans = state.answers[q.id];
-        if (!ans) return false;
-        if (q.type === 'diagnosis') {
-          return Boolean(ans.color && ans.bone);
-        }
-        if (!ans.selected || ans.selected.length === 0) return false;
-        if (ans.selected.includes('직접 입력') && !(ans.custom || '').trim()) {
-          return false;
-        }
-        return true;
-      }
-
-      function renderQuestion() {
-        const q = QUESTIONS[state.step];
-        document.getElementById('qSectionTag').textContent = q.section;
-        document.getElementById('qStepCount').textContent =
-          String(state.step + 1).padStart(2, '0') + ' / ' + String(QUESTIONS.length).padStart(2, '0');
-        document.getElementById('progressFill').style.width = ((state.step + 1) / QUESTIONS.length * 100) + '%';
-        document.getElementById('qTitle').textContent = q.title;
-        document.getElementById('qHint').textContent = q.hint;
-        document.getElementById('limitToast').textContent = '';
-
-        const body = document.getElementById('qBody');
-        body.innerHTML = '';
-
-        const ans = state.answers[q.id];
-
-        if (q.type === 'diagnosis') {
-          const cTitle = document.createElement('div');
-          cTitle.className = 'subblock-title';
-          cTitle.textContent = '퍼스널컬러 결과';
-          body.appendChild(cTitle);
-
-          const cGrid = document.createElement('div');
-          cGrid.className = 'chip-grid';
-          q.colors.forEach((c) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'chip-btn' + (ans.color === c ? ' selected' : '');
-            btn.textContent = c;
-            btn.addEventListener('click', () => {
-              ans.color = c;
-              saveAnswer(q.id);
-              renderQuestion();
-            });
-            cGrid.appendChild(btn);
-          });
-          body.appendChild(cGrid);
-
-          const bTitle = document.createElement('div');
-          bTitle.className = 'subblock-title';
-          bTitle.textContent = '골격 유형 결과';
-          body.appendChild(bTitle);
-
-          const bGrid = document.createElement('div');
-          bGrid.className = 'chip-grid';
-          q.bones.forEach((b) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'chip-btn' + (ans.bone === b ? ' selected' : '');
-            btn.textContent = b;
-            btn.addEventListener('click', () => {
-              ans.bone = b;
-              saveAnswer(q.id);
-              renderQuestion();
-            });
-            bGrid.appendChild(btn);
-          });
-          body.appendChild(bGrid);
-        } else {
-          const list = document.createElement('div');
-          list.className = 'options-list';
-
-          q.options.forEach((opt) => {
-            const isSelected = ans.selected.includes(opt);
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'option-btn' + (isSelected ? ' selected' : '');
-            btn.innerHTML = `<span>${opt}</span><span class="option-check">✓</span>`;
-            btn.addEventListener('click', () => {
-              document.getElementById('limitToast').textContent = '';
-              if (q.type === 'single') {
-                ans.selected = [opt];
-              } else {
-                const idx = ans.selected.indexOf(opt);
-                if (idx >= 0) {
-                  ans.selected.splice(idx, 1);
-                } else {
-                  if (ans.selected.length >= q.max) {
-                    document.getElementById('limitToast').textContent = `최대 ${q.max}개까지 선택할 수 있어요.`;
-                    return;
-                  }
-                  ans.selected.push(opt);
-                }
-              }
-              saveAnswer(q.id);
-              renderQuestion();
-            });
-            list.appendChild(btn);
-          });
-          body.appendChild(list);
-
-          if (q.allowCustom) {
-            const wrap = document.createElement('div');
-            wrap.className = 'custom-input-wrap' + (ans.selected.includes('직접 입력') ? ' visible' : '');
-            const input = document.createElement('input');
-            input.type = 'text';
-            input.className = 'text-input';
-            input.maxLength = 40;
-            input.placeholder = q.customPlaceholder || '직접 입력해 주세요';
-            input.value = ans.custom || '';
-            input.addEventListener('input', (e) => {
-              ans.custom = e.target.value;
-              saveAnswer(q.id);
-              updateNavState();
-            });
-            wrap.appendChild(input);
-            body.appendChild(wrap);
-          }
-        }
-
-        const btnNext = document.getElementById('btnNext');
-        btnNext.textContent = state.step === QUESTIONS.length - 1 ? '결과 보기' : '다음';
-        updateNavState();
-      }
-
-      function updateNavState() {
-        const q = QUESTIONS[state.step];
-        document.getElementById('btnNext').disabled = !isQuestionValid(q);
-      }
-
-      function stripEnding(phrase) {
-        return phrase
-          .replace(/느껴지는$/, '느낌')
-          .replace(/감각적인$/, '감각')
-          .replace(/다가서기 쉬운$/, '친근함')
-          .replace(/당당한$/, '당당함')
-          .replace(/깔끔한$/, '깔끔함')
-          .replace(/설득력 있는$/, '설득력');
-      }
-
-      function buildColorAdvice(color, desired, scene) {
-        const colorMap = {
-          '봄 웜톤': '아이보리·웜 베이지·피치 베이지처럼 맑고 따뜻한 뉴트럴 톤을 베이스로 두고, 카멜이나 코랄 포인트로 생기 있는 인상을 더해 보세요.',
-          '여름 쿨톤': '소프트 화이트·스카이 블루·라벤더 그레이처럼 채도가 낮고 맑은 쿨 톤을 중심으로 매치하면 단정하고 세련된 분위기가 살아납니다.',
-          '가을 웜톤': '오트밀·카키·브라운·버건디처럼 깊이감 있는 웜 뉴트럴 조합이 차분한 무게감과 고급스러운 무드를 만들어 줍니다.',
-          '겨울 쿨톤': '크리스피 화이트·블랙·네이비·차콜의 선명한 대비를 활용하면 또렷하고 신뢰감 있는 시선이 자연스럽게 모입니다.'
-        };
-        if (color && color !== '잘 모르겠어요' && colorMap[color]) {
-          return `${color} 진단 결과를 바탕으로, ${colorMap[color]}`;
-        }
-        const d0 = desired[0] || '신뢰감이 느껴지는';
-        if (d0.includes('신뢰') || d0.includes('지적') || d0.includes('단정')) {
-          return `${scene} 자리에서는 아이보리·네이비·차콜 같은 차분한 뉴트럴 톤 조합을 추천해요. 상의에 밝은 아이보리를 두면 얼굴빛이 환하고 정돈돼 보입니다.`;
-        }
-        if (d0.includes('온화') || d0.includes('친근')) {
-          return `에크루·소프트 베이지·더스티 블루처럼 부드러운 톤온톤 조합을 선택해 보세요. 대비를 줄이면 첫인상의 긴장감이 자연스럽게 풀립니다.`;
-        }
-        return `웜 아이보리와 딥 차콜 또는 모카 브라운을 7:3 비율로 맞추고, 작은 골드·실버 액세서리로 ${d0} 포인트를 남겨 보세요.`;
-      }
-
-      function buildSilhouetteAdvice(bone, prefSilhouette, scene) {
-        const boneMap = {
-          '스트레이트': '어깨선이 깔끔하게 떨어지는 셋업 재킷과 군더더기 없는 I라인 팬츠·스커트, 탄탄하고 매끈한 울·포플린 소재가 장점을 가장 잘 살려줍니다.',
-          '웨이브': '하이웨이스트 라인으로 중심을 살리고, 부드럽게 흐르는 블라우스나 가벼운 트위드·니트 소재를 매치하면 여리하고 세련된 균형이 잡힙니다.',
-          '내추럴': '어깨와 기장에 여유가 있는 롱 재킷이나 직선적인 릴렉스드 핏, 린넨·부클레·캐시미어처럼 자연스러운 질감이 있는 소재가 멋스럽게 어울립니다.'
-        };
-        if (bone && bone !== '잘 모르겠어요' && boneMap[bone]) {
-          return `${bone} 골격 유형에 맞춰 ${boneMap[bone]} (${prefSilhouette} 취향과도 잘 이어집니다.)`;
-        }
-        return `평소 선호하시는 ‘${prefSilhouette}’ 감각을 유지하되, ${scene}에서는 상의 넥라인과 어깨선이 흐트러지지 않는 적당한 두께감의 소재를 고르면 완성도가 높아집니다.`;
-      }
-
-      function buildGroomingAdvice(desired, scene) {
-        if (scene === '프로필 촬영') {
-          return '잔머리를 정돈한 깔끔한 헤어 라인과 과하지 않은 음영 메이크업(또는 눈썹·피부 톤 정돈)으로 카메라 조명 아래에서도 윤곽이 또렷하게 남도록 준비해 보세요.';
-        }
-        if (scene === '강의·발표') {
-          return '시선이 얼굴에 머물 수 있게 앞머리·옆머리를 가볍게 넘겨 이마나 눈썹선을 드러내고, 입술·피부 혈색이 흐려 보이지 않도록 톤을 한 단계 또렷하게 맞춰 주세요.';
-        }
-        if (desired.some((d) => d.includes('카리스마') || d.includes('세련'))) {
-          return '볼륨보다 결을 정돈한 슬릭한 헤어와 정교한 눈썹·립 라인 정리로 군더더기 없는 도시적 인상을 만들어 보세요.';
-        }
-        return '자연스러운 윤기가 도는 피부 표현과 목선이 깔끔하게 드러나는 헤어 정돈으로, 가까이서 마주해도 편안하고 단정한 인상을 남겨 보세요.';
-      }
-
-      function buildAttitudeAdvice(values, strengths, scene, concern) {
-        const v0 = values[0] || '신뢰와 진정성';
-        const s0 = strengths[0] || '차분한 경청과 공감';
-        if (concern.includes('무게감') || concern.includes('어려')) {
-          return `말끝을 흐리지 않고 한 문장을 짧게 끊어 마무리해 보세요. 첫인사 뒤 1초 멈춤을 두면 ‘${v0}’의 무게감이 자연스럽게 전달됩니다.`;
-        }
-        if (concern.includes('딱딱') || concern.includes('차가워')) {
-          return `핵심을 말하기 전 상대의 말에 짧은 고개 끄덕임과 부드러운 시선 맞춤을 먼저 건네 보세요. ‘${s0}’ 강점이 훨씬 따뜻하게 읽힙니다.`;
-        }
-        return `${scene} 시작 30초 동안 어깨 힘을 풀고 시선을 정면에 둔 채, 평소 강점인 ‘${s0}’을 살려 상대의 핵심을 한 번 되짚어 주는 태도가 좋습니다.`;
-      }
-
-      function buildResultData() {
-        const values = resolveSelectedList('q1_values');
-        const strengths = resolveSelectedList('q2_strengths');
-        const currents = resolveSelectedList('q3_current');
-        const desired = resolveSelectedList('q4_desired');
-        const keep = resolveSelectedList('q5_keep')[0] || '차분하고 안정적인 톤';
-        const scene = resolveSelectedList('q6_scene')[0] || '고객 미팅';
-        const concern = resolveSelectedList('q7_concern')[0] || '';
-        const styles = resolveSelectedList('q8_style');
-        const silhouette = resolveSelectedList('q9_silhouette')[0] || '깔끔한 핏';
-        const diag = state.answers['q10_diagnosis'] || { color: '잘 모르겠어요', bone: '잘 모르겠어요' };
-
-        const vMain = values[0] || '신뢰와 진정성';
-        const dMain = desired[0] || '신뢰감이 느껴지는';
-        const dSub = desired[1] || '';
-        const sMain = strengths[0] || '차분한 경청과 공감';
-
-        // 1. 시그니처 이미지 문장
-        const sentence = dSub
-          ? `‘${vMain}’을 바탕으로, ${dMain} 동시에 ${dSub} 결을 남기는 이미지`
-          : `‘${vMain}’의 태도로, 만나는 이에게 ${dMain} 인상을 남기는 이미지`;
-
-        // 2. 키워드 3개 (강점 + 원하는 인상에서 뽑고 연결된 응답 표시)
-        const kwCandidates = [
-          { word: sMain.split('과 ')[0].split('와 ')[0], source: `강점 · ${sMain}` },
-          { word: stripEnding(dMain), source: `원하는 인상 · ${dMain}` },
-          { word: dSub ? stripEnding(dSub) : (strengths[1] || vMain), source: dSub ? `원하는 인상 · ${dSub}` : (strengths[1] ? `강점 · ${strengths[1]}` : `가치 · ${vMain}`) }
-        ];
-
-        // 3. 살릴 점 & 조정할 점
-        const currSummary = currents.join(', ') || '차분하고 자연스러운 인상';
-        const keepText = `현재 자주 듣는 ‘${currSummary}’ 속의 ‘${keep}’은 원하는 방향(${desired.join(', ')})과도 잘 맞닿아 있습니다. 이 본래의 결은 억지로 바꾸지 말고 그대로 중심축으로 가져가세요.`;
-
-        let adjustText = '';
-        if (concern.includes('무게감')) {
-          adjustText = `${scene} 자리에서는 편안함 위에 ‘정돈된 구조감’을 한 겹 더하는 것이 핵심입니다. 넥라인·재킷 핏·말의 끝맺음만 또렷하게 잡아도 가벼워 보이는 인상이 단단해집니다.`;
-        } else if (concern.includes('딱딱') || concern.includes('차가워')) {
-          adjustText = `${scene}에서는 단정함은 유지하되 색감과 소재의 경도를 조금 낮춰 보세요. 부드러운 아이보리·베이지 톤과 첫마디의 여유 있는 호흡이 거리감을 줄여줍니다.`;
-        } else if (concern.includes('강점')) {
-          adjustText = `${scene}에서 ‘${sMain}’이 묻히지 않도록 시선이 모이는 상반신(컬러·넥라인)에 포인트를 하나만 두고, 대화 초반에 내 기준을 한 문장으로 먼저 꺼내 보세요.`;
-        } else if (concern.includes('스타일링')) {
-          adjustText = `${scene}용 기본 공식 2벌만 미리 정해 두면 고민이 사라집니다. 평소 즐기는 ‘${styles.join('·') || '단정한'}’ 스타일에서 핏과 소재만 한 단계 정돈해 보세요.`;
-        } else if (concern.includes('사진') || concern.includes('어색')) {
-          adjustText = `${scene}에서는 과한 연출보다 ‘${keep}’이 드러나는 자연스러운 각도와 표정이 가장 설득력 있습니다. 턱을 살짝 당기고 시선을 렌즈 너머 사람에게 둔다고 생각해 보세요.`;
-        } else {
-          adjustText = `${scene}에서는 ‘${concern}’에 대한 부담을 줄이기 위해, 의상의 톤을 2가지 이내로 정돈하고 말의 속도를 한 박자만 늦춰 보세요.`;
-        }
-
-        // 4. 디렉팅 4가지
-        const directing = [
-          { cat: '의상 컬러 조합', body: buildColorAdvice(diag.color, desired, scene) },
-          { cat: '실루엣 · 소재', body: buildSilhouetteAdvice(diag.bone, silhouette, scene) },
-          { cat: '헤어 · 메이크업 / 그루밍', body: buildGroomingAdvice(desired, scene) },
-          { cat: '말과 태도', body: buildAttitudeAdvice(values, strengths, scene, concern) }
-        ];
-
-        // 5. 퍼스널브랜딩 문구 (사용자 정보만 사용, 직함/경력 임의 생성 금지)
-        const oneLiner = `${vMain}을 중심에 두고, ${sMain}으로 ${dMain} 결과를 함께 만드는 사람입니다.`;
-        const speech = `안녕하세요. 저는 일과 관계에서 ‘${vMain}’을 가장 중요하게 생각합니다. 평소 ‘${sMain}’을 강점으로 삼아 상대의 이야기를 정확히 읽고 풀어내는 편이고요. 오늘 ${scene} 자리에서도 편안하지만 믿고 맡길 수 있는 시간으로 함께하겠습니다.`;
-
-        return {
-          sentence,
-          scene,
-          diag,
-          kwCandidates,
-          keepText,
-          adjustText,
-          directing,
-          oneLiner,
-          speech,
-          values,
-          strengths,
-          currents,
-          desired,
-          keep,
-          concern,
-          styles,
-          silhouette
-        };
-      }
-
-      function renderResult() {
-        const res = buildResultData();
-        document.getElementById('resSentence').textContent = res.sentence;
-        const diagNote = (res.diag.color !== '잘 모르겠어요' || res.diag.bone !== '잘 모르겠어요')
-          ? ` · 진단 반영(${res.diag.color} / ${res.diag.bone})`
-          : '';
-        document.getElementById('resSceneNote').textContent = `적용 장면: ${res.scene}${diagNote}`;
-
-        const kwEl = document.getElementById('resKeywords');
-        kwEl.innerHTML = '';
-        res.kwCandidates.forEach((k) => {
-          const div = document.createElement('div');
-          div.className = 'keyword-item';
-          div.innerHTML = `<div class="keyword-word"># ${k.word}</div><div class="keyword-source">${k.source}</div>`;
-          kwEl.appendChild(div);
-        });
-
-        document.getElementById('resKeep').textContent = res.keepText;
-        document.getElementById('resAdjust').textContent = res.adjustText;
-        document.getElementById('resDirectingTitle').textContent = `${res.scene} 이미지 디렉팅`;
-
-        const dirEl = document.getElementById('resDirecting');
-        dirEl.innerHTML = '';
-        res.directing.forEach((d) => {
-          const row = document.createElement('div');
-          row.className = 'directing-row';
-          row.innerHTML = `<div class="directing-cat">${d.cat}</div><p class="directing-body">${d.body}</p>`;
-          dirEl.appendChild(row);
-        });
-
-        document.getElementById('resOneLiner').textContent = res.oneLiner;
-        document.getElementById('resSpeechLabel').textContent = `${res.scene}에서 말할 20초 자기소개`;
-        document.getElementById('resSpeech').textContent = res.speech;
-
-        refreshBookingButton();
-      }
-
-      function refreshBookingButton() {
-        const btn = document.getElementById('btnConsult');
-        const url = (state.bookingUrl || '').trim();
-        document.getElementById('bookingUrlInput').value = url;
-        if (url && /^https?:\/\//i.test(url)) {
-          btn.href = url;
-          btn.style.display = 'inline-flex';
-        } else {
-          btn.style.display = 'none';
+  function validateStep(n) {
+    clearError();
+    if (n === 1) {
+      if (!$('f_name').value.trim()) return showError('성함을 입력해 주세요', $('f_name'));
+      if (!$('f_phone').value.trim()) return showError('연락처를 입력해 주세요', $('f_phone'));
+      var em = $('f_email').value.trim();
+      if (!em) return showError('이메일 주소를 입력해 주세요', $('f_email'));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return showError('이메일 주소를 정확히 입력해 주세요', $('f_email'));
+    }
+    if (n === 6) {
+      for (var k in photoState) {
+        if (photoState[k] && photoState[k].status === 'uploading') {
+          return showError('사진 업로드가 끝난 뒤 다음 단계로 이동할 수 있습니다', $('upcard-' + k));
         }
       }
-
-      function buildSummaryText() {
-        const r = buildResultData();
-        return [
-          `[J&Image | 제이앤이미지 — 나의 시그니처 이미지]`,
-          ``,
-          `■ 시그니처 이미지`,
-          r.sentence,
-          ``,
-          `■ 이미지 키워드 3`,
-          ...r.kwCandidates.map((k) => `- ${k.word} (${k.source})`),
-          ``,
-          `■ 살릴 점 & 조정할 점`,
-          `- 살릴 점: ${r.keepText}`,
-          `- 조정할 점: ${r.adjustText}`,
-          ``,
-          `■ ${r.scene} 이미지 디렉팅`,
-          ...r.directing.map((d) => `- ${d.cat}: ${d.body}`),
-          ``,
-          `■ 퍼스널브랜딩 문구`,
-          `- 한 줄 소개: ${r.oneLiner}`,
-          `- 20초 자기소개: ${r.speech}`,
-          ``,
-          `■ 설문 응답 요약`,
-          `- 가치: ${r.values.join(', ')}`,
-          `- 강점: ${r.strengths.join(', ')}`,
-          `- 현재 인상: ${r.currents.join(', ')} / 살릴 점: ${r.keep}`,
-          `- 원하는 인상: ${r.desired.join(', ')}`,
-          `- 주요 장면/고민: ${r.scene} / ${r.concern}`,
-          `- 스타일/실루엣: ${r.styles.join(', ')} / ${r.silhouette}`,
-          `- 퍼스널컬러/골격: ${r.diag.color} / ${r.diag.bone}`
-        ].join('\n');
+      var missing = ['face', 'body', 'side'].filter(function (s) { return !photoState[s] || !photoState[s].uid; });
+      if (missing.length) {
+        return showError('필수 사진 3장(정면 얼굴 · 정면 전신 · 측면 전신)을 모두 업로드해 주세요', $('upcard-' + missing[0]));
       }
+    }
+    if (n === 7) {
+      if (!$('cPrivacy').checked) return showError('개인정보 수집 및 이용 동의를 확인해 주세요', $('cPrivacy'));
+      if (!$('cPhoto').checked) return showError('이미지 분석을 위한 사진 수집 및 이용 동의를 확인해 주세요', $('cPhoto'));
+      if (!$('cTerms').checked) return showError('온라인 컨설팅 서비스 이용약관 동의를 확인해 주세요', $('cTerms'));
+      if (!$('cGuide').checked) return showError('온라인 이미지컨설팅 이용 안내 확인에 동의해 주세요', $('cGuide'));
+    }
+    return true;
+  }
 
-      // Events
-      document.getElementById('btnStart').addEventListener('click', () => {
-        state.step = 0;
-        localStorage.setItem(STEP_KEY, '0');
-        renderQuestion();
-        setView('survey');
-      });
+  /* ---------------- draft (session only) ---------------- */
 
-      document.getElementById('btnPrev').addEventListener('click', () => {
-        if (state.step === 0) {
-          setView('start');
-          return;
-        }
-        state.step -= 1;
-        localStorage.setItem(STEP_KEY, String(state.step));
-        renderQuestion();
-      });
+  function draftControls() {
+    return document.querySelectorAll('#consultForm input[type="text"], #consultForm input[type="tel"], #consultForm input[type="email"], #consultForm input[type="number"], #consultForm textarea');
+  }
 
-      document.getElementById('btnNext').addEventListener('click', () => {
-        if (!isQuestionValid(QUESTIONS[state.step])) return;
-        if (state.step < QUESTIONS.length - 1) {
-          state.step += 1;
-          localStorage.setItem(STEP_KEY, String(state.step));
-          renderQuestion();
-        } else {
-          renderResult();
-          setView('result');
-        }
-      });
+  function draftChecks() {
+    return document.querySelectorAll('#consultForm input[type="checkbox"], #consultForm input[type="radio"]');
+  }
 
-      document.getElementById('btnEdit').addEventListener('click', () => {
-        state.step = 0;
-        localStorage.setItem(STEP_KEY, '0');
-        renderQuestion();
-        setView('survey');
-      });
+  function saveDraft() {
+    try {
+      var text = {};
+      var tq = draftControls();
+      for (var i = 0; i < tq.length; i++) { if (tq[i].id) text[tq[i].id] = tq[i].value; }
+      var cq = draftChecks();
+      var checked = [];
+      for (var j = 0; j < cq.length; j++) { if (cq[j].checked) checked.push(j); }
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ step: appStep, text: text, checked: checked }));
+    } catch (e) {}
+  }
 
-      document.getElementById('btnCopy').addEventListener('click', () => {
-        const text = buildSummaryText();
-        const panel = document.getElementById('copyPanel');
-        const preview = document.getElementById('copyPreview');
-        preview.textContent = text;
-        panel.classList.add('open');
+  function restoreDraft() {
+    try {
+      var raw = sessionStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d.text) {
+        Object.keys(d.text).forEach(function (id) { var el = $(id); if (el) el.value = d.text[id]; });
+      }
+      if (d.checked) {
+        var cq = draftChecks();
+        for (var i = 0; i < d.checked.length; i++) { if (cq[d.checked[i]]) cq[d.checked[i]].checked = true; }
+      }
+      syncOtherFields();
+      if (d.step && d.step > 1 && d.step <= APP_TOTAL) showStep(d.step, true);
+    } catch (e) {}
+  }
 
-        let copied = false;
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
+  function syncOtherFields() {
+    var cbs = document.querySelectorAll('#consultForm input[data-other]');
+    for (var i = 0; i < cbs.length; i++) {
+      var t = $(cbs[i].getAttribute('data-other'));
+      if (t) t.hidden = !cbs[i].checked;
+    }
+  }
+
+  /* ---------------- panels ---------------- */
+
+  function togglePanel(id) {
+    var p = $(id);
+    if (p) p.classList.toggle('open');
+  }
+
+  /* ---------------- upload helpers ---------------- */
+
+  var CHUNK = 150000;
+  var MAX_PHOTO = 20 * 1024 * 1024;
+  var photoState = { face: null, body: null, side: null, style: null };
+
+  function fmtSize(b) {
+    if (b >= 1024 * 1024) return (b / 1024 / 1024).toFixed(1) + 'MB';
+    if (b >= 1024) return Math.round(b / 1024) + 'KB';
+    return b + 'B';
+  }
+
+  function triggerPick(slot, source) {
+    var el = $('file-' + slot + '-' + source);
+    if (el) el.click();
+  }
+
+  function onPick(slot, input) {
+    if (input.files && input.files[0]) handlePhotoFile(slot, input.files[0]);
+    input.value = '';
+  }
+
+  function upErr(slot, msg) {
+    var e = $('up-err-' + slot);
+    if (!e) return;
+    if (msg) { e.textContent = msg; e.hidden = false; } else { e.textContent = ''; e.hidden = true; }
+  }
+
+  function setBar(slot, frac, txt) {
+    var b = $('up-bar-' + slot);
+    if (b) b.style.width = Math.max(0, Math.min(1, frac)) * 100 + '%';
+    var s = $('up-status-' + slot);
+    if (s) s.textContent = txt || '';
+  }
+
+  async function uploadChunks(file, meta, onProgress) {
+    var initRes = await fetch('api/upload/init', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kind: meta.kind || 'photo',
+        slot: meta.slot || '',
+        name: file.name || meta.name || 'file',
+        size: file.size,
+        mime: file.type || meta.mime || ''
+      })
+    });
+    var init = await initRes.json();
+    if (!init.ok) throw new Error(init.error || '업로드를 시작할 수 없습니다');
+    var uid = init.uid;
+    var chunk = init.chunk || CHUNK;
+    var total = Math.max(1, Math.ceil(file.size / chunk));
+    for (var i = 0; i < total; i++) {
+      var blob = file.slice(i * chunk, Math.min((i + 1) * chunk, file.size));
+      var ok = false;
+      var lastErr = null;
+      for (var attempt = 0; attempt < 3 && !ok; attempt++) {
         try {
-          copied = document.execCommand('copy');
-        } catch (e) {}
-        document.body.removeChild(ta);
-
-        showToast(copied ? '요약을 복사했어요. 아래에서도 확인할 수 있어요.' : '아래 요약을 길게 눌러 복사해 주세요.');
-      });
-
-      document.getElementById('btnSubmitEmail').addEventListener('click', async () => {
-        const nameEl = document.getElementById('clientName');
-        const contactEl = document.getElementById('clientContact');
-        const dateEl = document.getElementById('clientDate');
-        const btn = document.getElementById('btnSubmitEmail');
-        const statusEl = document.getElementById('submitStatus');
-
-        const name = nameEl.value.trim();
-        const contact = contactEl.value.trim();
-        const visitDate = dateEl.value.trim();
-
-        if (!name) {
-          showToast('성함을 입력해 주세요.');
-          nameEl.focus();
-          return;
-        }
-        if (!contact) {
-          showToast('연락처 또는 예약자명을 입력해 주세요.');
-          contactEl.focus();
-          return;
-        }
-
-        const summary = buildSummaryText();
-        btn.disabled = true;
-        btn.textContent = '전송 중...';
-
-        try {
-          const res = await fetch('https://formspree.io/f/mwlbprkv', {
-            method: 'POST',
-            headers: {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              _subject: `[제이앤이미지 사전 설문] ${name} 님`,
-              성함: name,
-              연락처_예약자명: contact,
-              예약일시: visitDate || '미입력',
-              설문결과요약: summary
-            })
-          });
-          if (res.ok) {
-            statusEl.style.display = 'block';
-            statusEl.textContent = '전송이 완료되었습니다! 컨설팅 전에 대표님이 미리 확인해 둘게요.';
-            btn.textContent = '전송 완료';
-            showToast('제이앤이미지로 설문 결과를 보냈어요.');
-          } else {
-            throw new Error('HTTP ' + res.status);
-          }
+          var r = await fetch('api/upload/chunk/' + uid + '/' + i, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: blob });
+          if (!r.ok) throw new Error('chunk failed');
+          ok = true;
         } catch (err) {
-          btn.disabled = false;
-          btn.textContent = '제이앤이미지로 설문 결과 보내기';
-          showToast('전송에 실패했어요. 아래 요약 복사로 전달해 주세요.');
+          lastErr = err;
+          await new Promise(function (res) { setTimeout(res, 400); });
         }
-      });
-
-      document.getElementById('btnToggleBooking').addEventListener('click', () => {
-        document.getElementById('bookingPanel').classList.toggle('open');
-      });
-
-      document.getElementById('btnSaveBooking').addEventListener('click', () => {
-        const val = document.getElementById('bookingUrlInput').value.trim();
-        if (val && !/^https?:\/\//i.test(val)) {
-          showToast('https:// 또는 http://로 시작하는 주소를 입력해 주세요.');
-          return;
-        }
-        state.bookingUrl = val;
-        if (val) {
-          localStorage.setItem(BOOKING_KEY, val);
-          showToast('예약 링크를 저장했어요.');
-        } else {
-          localStorage.removeItem(BOOKING_KEY);
-          showToast('예약 링크를 비웠어요.');
-        }
-        refreshBookingButton();
-      });
-
-      // Init
-      loadState();
-      if (state.view === 'survey') {
-        renderQuestion();
-        setView('survey');
-      } else if (state.view === 'result' && QUESTIONS.every(isQuestionValid)) {
-        renderResult();
-        setView('result');
-      } else {
-        setView('start');
       }
-    })();
-  </script>
+      if (!ok) throw lastErr || new Error('업로드 중 오류가 발생했습니다');
+      if (onProgress) onProgress((i + 1) / total);
+    }
+    var finRes = await fetch('api/upload/finish', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ uid: uid })
+    });
+    var fin = await finRes.json();
+    if (!fin.ok) throw new Error(fin.error || '업로드를 마무리할 수 없습니다');
+    return fin;
+  }
+
+  async function handlePhotoFile(slot, file) {
+    upErr(slot, '');
+    var ext = ((file.name || '').split('.').pop() || '').toLowerCase();
+    var typeOk = /^image\/(jpeg|jpg|png|heic|heif)$/i.test(file.type || '');
+    if (['jpg', 'jpeg', 'png', 'heic', 'heif'].indexOf(ext) < 0 && !typeOk) {
+      upErr(slot, 'JPG, JPEG, PNG, HEIC 형식의 사진만 업로드할 수 있습니다');
+      return;
+    }
+    if (file.size > MAX_PHOTO) {
+      upErr(slot, '사진은 한 장당 최대 20MB까지 업로드할 수 있습니다');
+      return;
+    }
+
+    if (photoState[slot] && photoState[slot].uid) await removePhoto(slot, true);
+    else if (photoState[slot] && photoState[slot].url) { try { URL.revokeObjectURL(photoState[slot].url); } catch (e) {} }
+
+    var url = URL.createObjectURL(file);
+    var entry = { status: 'uploading', uid: null, name: file.name, size: file.size, mime: file.type || '', url: url };
+    photoState[slot] = entry;
+
+    $('up-empty-' + slot).hidden = true;
+    $('up-prev-' + slot).hidden = false;
+    var img = $('up-img-' + slot);
+    img.style.display = '';
+    img.src = url;
+    img.onerror = function () { img.style.display = 'none'; };
+    $('up-name-' + slot).textContent = file.name + ' · ' + fmtSize(file.size);
+    setBar(slot, 0, '업로드 준비 중...');
+
+    try {
+      var fin = await uploadChunks(file, { kind: 'photo', slot: slot }, function (p) {
+        setBar(slot, p, '업로드 중 ' + Math.round(p * 100) + '%');
+      });
+      if (photoState[slot] !== entry) {
+        try { await fetch('api/upload/discard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: fin.uid }) }); } catch (e) {}
+        return;
+      }
+      entry.uid = fin.uid;
+      entry.status = 'done';
+      setBar(slot, 1, '업로드 완료');
+    } catch (err) {
+      if (photoState[slot] === entry) {
+        entry.status = 'error';
+        setBar(slot, 0, '');
+        upErr(slot, (err && /fetch|network/i.test(err.message || ''))
+          ? '이 링크에서는 사진이 저장되지 않아요. 피클 앱에서 열어 주세요'
+          : '업로드에 실패했습니다. 다시 선택해 주세요');
+      }
+    }
+  }
+
+  async function removePhoto(slot, silent) {
+    var st = photoState[slot];
+    if (!st) return;
+    if (st.uid) {
+      try {
+        await fetch('api/upload/discard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: st.uid }) });
+      } catch (e) {}
+    }
+    if (st.url) { try { URL.revokeObjectURL(st.url); } catch (e) {} }
+    photoState[slot] = null;
+    var prev = $('up-prev-' + slot); if (prev) prev.hidden = true;
+    var emp = $('up-empty-' + slot); if (emp) emp.hidden = false;
+    var img = $('up-img-' + slot); if (img) { img.removeAttribute('src'); img.style.display = ''; }
+    setBar(slot, 0, '');
+    if (!silent) upErr(slot, '');
+  }
+
+  /* ---------------- collect & submit ---------------- */
+
+  function v(id) { var el = $(id); return el ? el.value.trim() : ''; }
+  function rv(name) { var el = document.querySelector('#consultForm input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+  function cv(name) {
+    var arr = [];
+    var els = document.querySelectorAll('#consultForm input[name="' + name + '"]:checked');
+    for (var i = 0; i < els.length; i++) arr.push(els[i].value);
+    return arr;
+  }
+
+  function collectAnswers() {
+    return {
+      name: v('f_name'), gender: rv('gender'), age: rv('age'), phone: v('f_phone'), email: v('f_email'),
+      job: v('f_job'), height: v('f_height'), weight: v('f_weight'), size: v('f_size'),
+      q1: cv('q1'), q1_other: v('q1_other'),
+      q2: cv('q2'), q2_other: v('q2_other'),
+      q3: cv('q3'), q3_other: v('q3_other'),
+      pc_like: v('pc_like'), pc_dislike: v('pc_dislike'), pc_hair: v('pc_hair'), pc_dyed: rv('pc_dyed'), pc_lip: v('pc_lip'), pc_exp: rv('pc_exp'), pc_result: v('pc_result'),
+      q4_style: cv('q4_style'), q4_style_other: v('q4_style_other'),
+      q4_concern: cv('q4_concern'), q4_concern_other: v('q4_concern_other'),
+      q4_brand: v('q4_brand'), q4_celeb: v('q4_celeb'),
+      q5_situation: cv('q5_situation'), q5_situation_other: v('q5_situation_other'), q5_free: v('q5_free')
+    };
+  }
+
+  function collectPayload() {
+    var answers = collectAnswers();
+    var consents = { privacy: $('cPrivacy').checked, photo: $('cPhoto').checked, terms: $('cTerms').checked, guide: $('cGuide').checked };
+    answers.consents = consents;
+    var photos = {};
+    ['face', 'body', 'side', 'style'].forEach(function (slot) {
+      var st = photoState[slot];
+      if (st && st.uid) photos[slot] = { uid: st.uid, name: st.name, size: st.size, mime: st.mime };
+    });
+    return { answers: answers, photos: photos, consents: consents };
+  }
+
+  async function submitApplication() {
+    if (!validateStep(7)) { showStep(7); validateStep(7); return; }
+    var btn = $('btnSubmit');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = '결제 처리 중...';
+    $('payErr').textContent = '';
+    try {
+      var payload = collectPayload();
+      var r = await fetch('api/applications', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      var d = await r.json();
+      if (!d.ok) throw new Error(d.error || '신청서 접수에 실패했습니다');
+      var pr = await fetch('api/applications/' + d.id + '/pay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      var pd = await pr.json();
+      if (!pd.ok) throw new Error(pd.error || '결제 처리에 실패했습니다');
+      showComplete(d);
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = '신청서 제출 및 결제하기';
+      $('payErr').textContent = (err && /fetch|network/i.test(err.message || ''))
+        ? '이 링크에서는 신청서가 저장되지 않아요. 피클 앱에서 열어 주세요'
+        : (err.message || '잠시 후 다시 시도해 주세요');
+    }
+  }
+
+  function showComplete(d) {
+    $('appProgress').hidden = true;
+    $('consultForm').hidden = true;
+    $('appNav').hidden = true;
+    $('appError').hidden = true;
+    $('appComplete').hidden = false;
+    $('acNo').textContent = d.no ? ('접수번호 ' + d.no) : '';
+    try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    var t = $('application');
+    if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ============================================================
+     ADMIN
+     ============================================================ */
+  var adminKey = '';
+  try { adminKey = sessionStorage.getItem('jai_admin_key') || ''; } catch (e) {}
+
+  var STATUS_KO = { received: '신청 접수', analyzing: '분석 중', producing: '리포트 제작 중', sent: '발송 완료' };
+  var SLOT_NAMES = { face: 'PHOTO 01 · 정면 얼굴', body: 'PHOTO 02 · 정면 전신', side: 'PHOTO 03 · 측면 전신', style: 'PHOTO 04 · 평소 스타일' };
+
+  var ADMIN_SECTIONS = [
+    { t: 'PART 01 · Personal Information / 기본 정보', f: [['name', '성함'], ['gender', '성별'], ['age', '연령대'], ['phone', '연락처'], ['email', '이메일 주소'], ['job', '직업 및 주요 활동 분야'], ['height', '신장 (cm)'], ['weight', '체중 (kg)'], ['size', '평소 착용하는 의류 사이즈']] },
+    { t: 'PART 02 · Image Identity / 퍼스널 이미지 분석', f: [['q1', 'Q1. 현재 자신의 이미지'], ['q1_other', 'Q1. 기타'], ['q2', 'Q2. 추구하고 싶은 이미지'], ['q2_other', 'Q2. 기타'], ['q3', 'Q3. 신청 목적'], ['q3_other', 'Q3. 기타']] },
+    { t: 'PART 03 · Personal Color / 퍼스널컬러 및 컬러 취향', f: [['pc_like', '평소 즐겨 착용하는 컬러'], ['pc_dislike', '선호하지 않는 컬러'], ['pc_hair', '현재 헤어컬러'], ['pc_dyed', '염색 여부'], ['pc_lip', '평소 사용하는 립컬러'], ['pc_exp', '퍼스널컬러 진단 경험'], ['pc_result', '기존 진단 결과']] },
+    { t: 'PART 04 · Body Frame & Styling / 골격·체형 및 스타일 분석', f: [['q4_style', 'Q1. 즐겨 착용하는 스타일'], ['q4_style_other', 'Q1. 기타'], ['q4_concern', 'Q2. 스타일링 고민'], ['q4_concern_other', 'Q2. 기타'], ['q4_brand', 'Q3. 선호하는 의류 브랜드'], ['q4_celeb', 'Q4. 닮고 싶은 이미지 · 셀럽']] },
+    { t: 'PART 05 · Lifestyle & TPO / 라이프스타일 및 이미지 활용', f: [['q5_situation', 'Q1. 스타일링이 필요한 상황'], ['q5_situation_other', 'Q1. 기타'], ['q5_free', 'Q2. 고민 및 개선하고 싶은 부분']] }
+  ];
+
+  function adminHeaders() {
+    var h = {};
+    if (adminKey) h['X-Admin-Key'] = adminKey;
+    return h;
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+    var dd = ('0' + d.getDate()).slice(-2);
+    var hh = ('0' + d.getHours()).slice(-2);
+    var mi = ('0' + d.getMinutes()).slice(-2);
+    return mm + '.' + dd + ' ' + hh + ':' + mi;
+  }
+
+  async function fetchAdminJson(path, opts) {
+    var o = opts || {};
+    o.headers = Object.assign({}, o.headers || {}, adminHeaders());
+    if (o.body && typeof o.body === 'object') {
+      o.headers['Content-Type'] = 'application/json';
+      o.body = JSON.stringify(o.body);
+    }
+    var r = await fetch(path, o);
+    var j = null;
+    try { j = await r.json(); } catch (e) {}
+    return { status: r.status, ok: r.ok, data: j };
+  }
+
+  async function openAdmin() {
+    $('adminGateMsg').textContent = '';
+    try {
+      var r = await fetchAdminJson('api/admin/list');
+      if (r.ok && r.data && r.data.ok) {
+        showAdminPanel(r.data);
+      } else {
+        $('adminPanel').hidden = true;
+        $('adminGate').hidden = false;
+      }
+    } catch (e) {
+      $('adminPanel').hidden = true;
+      $('adminGate').hidden = false;
+    }
+  }
+
+  function closeAdmin() {
+    $('adminGate').hidden = true;
+    $('adminPanel').hidden = true;
+  }
+
+  async function adminLogin() {
+    var k = $('adminKeyInput').value.trim();
+    if (!k) { $('adminGateMsg').textContent = '비밀번호를 입력해 주세요'; return; }
+    try {
+      var r = await fetchAdminJson('api/admin/list', { headers: { 'X-Admin-Key': k } });
+      if (r.ok && r.data && r.data.ok) {
+        adminKey = k;
+        try { sessionStorage.setItem('jai_admin_key', k); } catch (e) {}
+        $('adminKeyInput').value = '';
+        $('adminGateMsg').textContent = '';
+        showAdminPanel(r.data);
+      } else {
+        $('adminGateMsg').textContent = '비밀번호가 올바르지 않습니다';
+      }
+    } catch (e) {
+      $('adminGateMsg').textContent = '확인할 수 없습니다. 잠시 후 다시 시도해 주세요';
+    }
+  }
+
+  function showAdminPanel(data) {
+    $('adminGate').hidden = true;
+    $('adminPanel').hidden = false;
+    $('admDetail').hidden = true;
+    renderAdminList(data);
+  }
+
+  async function reloadAdminList() {
+    try {
+      var r = await fetchAdminJson('api/admin/list');
+      if (r.ok && r.data && r.data.ok) renderAdminList(r.data);
+    } catch (e) {}
+  }
+
+  function renderAdminList(data) {
+    var list = $('admList');
+    list.innerHTML = '';
+    var apps = data.applications || [];
+    var received = 0, paid = 0;
+    apps.forEach(function (a) { if (a.status === 'received') received++; if (a.payment_status === 'paid') paid++; });
+    var sum = $('admSummary');
+    sum.innerHTML = '';
+    sum.appendChild(ce('span', '', '전체 ' + apps.length + '건'));
+    sum.appendChild(ce('span', '', '신규 ' + received + '건'));
+    sum.appendChild(ce('span', '', '결제 완료 ' + paid + '건'));
+
+    if (!apps.length) {
+      list.appendChild(ce('p', 'adm-empty', '아직 접수된 신청서가 없습니다'));
+      return;
+    }
+
+    apps.forEach(function (a) {
+      var btn = ce('button', 'adm-item');
+      btn.type = 'button';
+      btn.appendChild(ce('span', 'adm-no', a.no || ''));
+      btn.appendChild(ce('span', 'adm-name', a.name || ''));
+      btn.appendChild(ce('span', 'adm-time', fmtTime(a.created_at)));
+      var tags = ce('span', 'adm-tags');
+      tags.appendChild(ce('span', 'adm-badge', STATUS_KO[a.status] || a.status));
+      if (a.payment_status === 'paid') tags.appendChild(ce('span', 'adm-badge paid', '결제 완료'));
+      else tags.appendChild(ce('span', 'adm-badge due', '결제 대기'));
+      if (a.has_report) tags.appendChild(ce('span', 'adm-badge paid', '리포트 등록'));
+      btn.appendChild(tags);
+      btn.addEventListener('click', function () { openAdminDetail(a.id); });
+      list.appendChild(btn);
+    });
+  }
+
+  async function openAdminDetail(id) {
+    var r = await fetchAdminJson('api/admin/app/' + id);
+    if (r.ok && r.data && r.data.ok) renderAdminDetail(r.data.application);
+  }
+
+  async function fetchFileBlob(uid, mime) {
+    var parts = [];
+    for (var i = 0; i < 2000; i++) {
+      var r = await fetch('api/file/' + uid + '?i=' + i, { headers: adminHeaders() });
+      if (!r.ok) throw new Error('file error');
+      var b = await r.arrayBuffer();
+      if (!b.byteLength) break;
+      parts.push(b);
+    }
+    return new Blob(parts, { type: mime || 'application/octet-stream' });
+  }
+
+  function renderAdminDetail(a) {
+    var wrap = $('admDetail');
+    wrap.innerHTML = '';
+    wrap.hidden = false;
+    var id = a.id;
+
+    wrap.appendChild(ce('p', 'admin-eyebrow', 'APPLICATION DETAIL'));
+    wrap.appendChild(ce('h3', 'adm-d-title', (a.no || '') + ' · ' + (a.name || '')));
+    wrap.appendChild(ce('p', 'adm-d-sub', '신청 ' + fmtTime(a.created_at) + ' · ' + (a.email || '') + ' · ' + (a.phone || '')));
+
+    /* action buttons */
+    var act = ce('div', 'adm-actions');
+    var sel = ce('select', 'adm-select');
+    ['received', 'analyzing', 'producing', 'sent'].forEach(function (k) {
+      var o = ce('option', '', STATUS_KO[k]);
+      o.value = k;
+      if (a.status === k) o.selected = true;
+      sel.appendChild(o);
+    });
+    act.appendChild(sel);
+    var saveBtn = ce('button', 'ubtn', '상태 저장');
+    saveBtn.type = 'button';
+    saveBtn.addEventListener('click', async function () {
+      await fetchAdminJson('api/admin/app/' + id + '/status', { method: 'POST', body: { status: sel.value } });
+      await openAdminDetail(id); await reloadAdminList();
+    });
+    act.appendChild(saveBtn);
+
+    if (a.payment_status !== 'paid') {
+      var payBtn = ce('button', 'ubtn', '결제 확인');
+      payBtn.type = 'button';
+      payBtn.addEventListener('click', async function () {
+        await fetchAdminJson('api/admin/app/' + id + '/payment', { method: 'POST', body: { status: 'paid' } });
+        await openAdminDetail(id); await reloadAdminList();
+      });
+      act.appendChild(payBtn);
+    } else {
+      var payUndo = ce('button', 'ubtn', '결제 대기로');
+      payUndo.type = 'button';
+      payUndo.addEventListener('click', async function () {
+        await fetchAdminJson('api/admin/app/' + id + '/payment', { method: 'POST', body: { status: 'pending' } });
+        await openAdminDetail(id); await reloadAdminList();
+      });
+      act.appendChild(payUndo);
+    }
+
+    var delBtn = ce('button', 'ubtn adm-danger', '삭제');
+    delBtn.type = 'button';
+    var armed = false;
+    delBtn.addEventListener('click', async function () {
+      if (!armed) { armed = true; delBtn.textContent = '한 번 더 누르면 영구 삭제됩니다'; return; }
+      await fetchAdminJson('api/admin/app/' + id + '/delete', { method: 'POST', body: {} });
+      wrap.hidden = true;
+      await reloadAdminList();
+    });
+    act.appendChild(delBtn);
+    wrap.appendChild(act);
+
+    /* answers */
+    var ans = a.answers || {};
+    ADMIN_SECTIONS.forEach(function (sec) {
+      var block = ce('div', 'adm-block');
+      block.appendChild(ce('h4', '', sec.t));
+      var dl = ce('dl', 'adm-kv');
+      var n = 0;
+      sec.f.forEach(function (pair) {
+        var val = ans[pair[0]];
+        if (Array.isArray(val)) val = val.join(', ');
+        if (val === undefined || val === null || val === '') return;
+        dl.appendChild(ce('dt', '', pair[1]));
+        dl.appendChild(ce('dd', '', String(val)));
+        n++;
+      });
+      if (n) block.appendChild(dl);
+      else block.appendChild(ce('p', 'adm-note', '응답 없음'));
+      wrap.appendChild(block);
+    });
+
+    /* consent */
+    var cons = ans.consents || {};
+    var cb = ce('div', 'adm-block');
+    cb.appendChild(ce('h4', '', 'PART 07 · Privacy & Consent / 동의'));
+    var cdl = ce('dl', 'adm-kv');
+    [['privacy', '개인정보 수집 및 이용 동의'], ['photo', '사진 수집 및 이용 동의'], ['terms', '서비스 이용약관 동의'], ['guide', '온라인 이미지컨설팅 이용 안내 확인']].forEach(function (p) {
+      cdl.appendChild(ce('dt', '', p[1]));
+      cdl.appendChild(ce('dd', '', cons[p[0]] ? '동의' : '미동의'));
+    });
+    cb.appendChild(cdl);
+    wrap.appendChild(cb);
+
+    /* photos */
+    var pb = ce('div', 'adm-block');
+    pb.appendChild(ce('h4', '', 'PART 06 · Photo Upload / 제출 사진'));
+    var grid = ce('div', 'adm-photos');
+    (a.photos || []).forEach(function (p) {
+      var box = ce('div', 'adm-photo');
+      var img = ce('img');
+      img.alt = SLOT_NAMES[p.slot] || p.slot;
+      box.appendChild(img);
+      box.appendChild(ce('div', '', SLOT_NAMES[p.slot] || p.slot));
+      box.appendChild(ce('div', '', fmtSize(p.size || 0)));
+      grid.appendChild(box);
+      fetchFileBlob(p.uid, p.mime).then(function (blob) {
+        img.src = URL.createObjectURL(blob);
+      }).catch(function () { box.appendChild(ce('div', '', '사진을 불러올 수 없습니다')); });
+    });
+    if (!a.photos || !a.photos.length) pb.appendChild(ce('p', 'adm-note', '제출된 사진이 없습니다'));
+    pb.appendChild(grid);
+    wrap.appendChild(pb);
+
+    /* report pdf */
+    var rb = ce('div', 'adm-block');
+    rb.appendChild(ce('h4', '', '리포트 PDF'));
+    if (a.report_uid) {
+      var rrow = ce('div', 'adm-actions');
+      rrow.appendChild(ce('span', 'adm-note', '등록됨 · ' + (a.report_name || 'report.pdf')));
+      var dlBtn = ce('button', 'ubtn', '다운로드');
+      dlBtn.type = 'button';
+      dlBtn.addEventListener('click', async function () {
+        try {
+          var blob = await fetchFileBlob(a.report_uid, 'application/pdf');
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement('a');
+          link.href = url;
+          link.download = a.report_name || 'report.pdf';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        } catch (e) {}
+      });
+      rrow.appendChild(dlBtn);
+      rb.appendChild(rrow);
+    } else {
+      rb.appendChild(ce('p', 'adm-note', '아직 등록된 리포트가 없습니다'));
+    }
+    var rfile = ce('input');
+    rfile.type = 'file';
+    rfile.accept = 'application/pdf,.pdf';
+    rfile.hidden = true;
+    var rpick = ce('button', 'ubtn', a.report_uid ? '리포트 교체' : '리포트 PDF 등록');
+    rpick.type = 'button';
+    rpick.addEventListener('click', function () { rfile.click(); });
+    rfile.addEventListener('change', async function () {
+      if (!rfile.files || !rfile.files[0]) return;
+      var f = rfile.files[0];
+      rpick.disabled = true;
+      rpick.textContent = '업로드 중...';
+      try {
+        var fin = await uploadChunks(f, { kind: 'report' });
+        await fetchAdminJson('api/admin/app/' + id + '/report', { method: 'POST', body: { uid: fin.uid } });
+        await openAdminDetail(id);
+      } catch (e) {
+        rpick.disabled = false;
+        rpick.textContent = '업로드 실패 · 다시 선택';
+      }
+      rfile.value = '';
+    });
+    rb.appendChild(rpick);
+    rb.appendChild(rfile);
+    wrap.appendChild(rb);
+
+    /* email */
+    var eb = ce('div', 'adm-block');
+    eb.appendChild(ce('h4', '', '리포트 이메일 발송'));
+    if (a.email) {
+      var subj = encodeURIComponent('[제이앤이미지] 온라인 시그니처 이미지 리포트');
+      var body = encodeURIComponent((a.name || '') + '님, 안녕하세요.\n제이앤이미지 퍼스널이미지브랜딩 연구소입니다.\n\n신청하신 온라인 시그니처 이미지 리포트를 보내드립니다.\n첨부된 PDF 리포트를 확인해 주세요.\n\n감사합니다.\n제이앤이미지 김제니 드림');
+      var mail = ce('a', 'ubtn', '메일 앱으로 열기');
+      mail.href = 'mailto:' + a.email + '?subject=' + subj + '&body=' + body;
+      eb.appendChild(mail);
+    }
+    var sentBtn = ce('button', 'ubtn', '발송 완료 기록');
+    sentBtn.type = 'button';
+    sentBtn.addEventListener('click', async function () {
+      await fetchAdminJson('api/admin/app/' + id + '/email', { method: 'POST', body: { kind: 'sent', text: '리포트 이메일 발송' } });
+      await openAdminDetail(id); await reloadAdminList();
+    });
+    eb.appendChild(sentBtn);
+
+    var logs = a.email_log || [];
+    if (logs.length) {
+      var ul = ce('ul', 'adm-log');
+      logs.forEach(function (l) {
+        ul.appendChild(ce('li', '', fmtTime(l.at) + ' · ' + (l.kind === 'sent' ? '발송' : '메모') + ' · ' + (l.text || '')));
+      });
+      eb.appendChild(ul);
+    } else {
+      eb.appendChild(ce('p', 'adm-note', '발송 이력이 없습니다'));
+    }
+    wrap.appendChild(eb);
+
+    /* history */
+    if (a.history && a.history.length) {
+      var hb = ce('div', 'adm-block');
+      hb.appendChild(ce('h4', '', '처리 이력'));
+      var hul = ce('ul', 'adm-log');
+      a.history.forEach(function (h) { hul.appendChild(ce('li', '', fmtTime(h.at) + ' · ' + (h.text || ''))); });
+      hb.appendChild(hul);
+      wrap.appendChild(hb);
+    }
+
+    var closeRow = ce('div', 'adm-actions');
+    var closeDetail = ce('button', 'ubtn', '목록으로');
+    closeDetail.type = 'button';
+    closeDetail.addEventListener('click', function () { wrap.hidden = true; });
+    closeRow.appendChild(closeDetail);
+    wrap.appendChild(closeRow);
+  }
+
+  async function refreshAdminBadge() {
+    try {
+      var w = await fetch('api/whoami').then(function (r) { return r.json(); });
+      if (!w || !w.admin) return;
+      var r = await fetchAdminJson('api/admin/list');
+      if (r.ok && r.data && r.data.ok) {
+        var n = (r.data.applications || []).filter(function (a) { return a.status === 'received'; }).length;
+        var link = $('adminLink');
+        if (link && n > 0) link.textContent = '관리자 · 신규 ' + n;
+      }
+    } catch (e) {}
+  }
+
+  /* ---------------- init ---------------- */
+  function initApp() {
+    restoreDraft();
+
+    var cbs = document.querySelectorAll('#consultForm input[data-other]');
+    for (var i = 0; i < cbs.length; i++) {
+      (function (cb) {
+        cb.addEventListener('change', function () {
+          var t = $(cb.getAttribute('data-other'));
+          if (t) t.hidden = !cb.checked;
+        });
+      })(cbs[i]);
+    }
+
+    var zones = document.querySelectorAll('.up-zone');
+    for (var z = 0; z < zones.length; z++) {
+      (function (zone) {
+        var slot = zone.getAttribute('data-slot');
+        ['dragenter', 'dragover'].forEach(function (ev) {
+          zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('dragover'); });
+        });
+        ['dragleave', 'drop'].forEach(function (ev) {
+          zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.remove('dragover'); });
+        });
+        zone.addEventListener('drop', function (e) {
+          var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) handlePhotoFile(slot, f);
+        });
+      })(zones[z]);
+    }
+
+    $('btnPrev').addEventListener('click', function () { if (appStep > 1) { saveDraft(); showStep(appStep - 1); } });
+    $('btnNext').addEventListener('click', function () { if (!validateStep(appStep)) return; saveDraft(); showStep(appStep + 1); });
+    $('consultForm').addEventListener('input', saveDraft);
+    $('consultForm').addEventListener('change', saveDraft);
+
+    showStep(appStep, true);
+    refreshAdminBadge();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+  else initApp();
+
+</script>
+
 </body>
 </html>
